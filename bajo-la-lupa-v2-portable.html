@@ -3277,11 +3277,27 @@ window.BLL = window.BLL || {}; window.BLL.activos = {"ruta": "assets/v2/", "anim
  }
  function iniciar() {
   disponible = !!Clase();
-  var g = leer();
-  activo = disponible && g !== '0';
+  /* Orden de Ricardo: el sonido arranca siempre activo al abrir (se puede apagar con el botón) */
+  activo = disponible; escribir('1');
   sincronizarBoton();
   if (disponible && doc) {
    armar();
+   /* Intento de arranque automático; si el navegador lo bloquea, una pantalla de entrada pide un toque */
+   arrancar();
+   global.setTimeout(function () {
+    if (ctx && ctx.state === 'running') return;
+    var v = doc.createElement('button');
+    v.type = 'button'; v.className = 'entrada-sonido';
+    v.setAttribute('aria-label', 'Entrar al juego con música y sonidos');
+    v.innerHTML = '<span class="entrada-sonido__caja"><span class="entrada-sonido__icono" aria-hidden="true">🔊</span><strong>¡Toca para comenzar!</strong><small>El juego tiene música y sonidos</small></span>';
+    v.style.cssText = 'position:fixed;inset:0;z-index:99999;border:0;background:rgba(27,16,78,.82);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;color:#fff;font:inherit';
+    v.firstChild.style.cssText = 'display:grid;gap:.5rem;justify-items:center;padding:2rem 2.5rem;border-radius:1.5rem;background:#2ED3A0;color:#1B104E;box-shadow:0 .5rem 0 #1B104E;font-family:Fredoka,Nunito,sans-serif;font-size:clamp(1.3rem,4vw,2rem);animation:entradaLate 1.2s ease-in-out infinite';
+    var st = doc.createElement('style'); st.textContent = '@keyframes entradaLate{50%{transform:scale(1.06)}}@media (prefers-reduced-motion:reduce){.entrada-sonido__caja{animation:none!important}}.entrada-sonido small{font-size:.55em;font-weight:600}.entrada-sonido__icono{font-size:2.2em}';
+    doc.head.appendChild(st);
+    var quitar = function () { desbloquearIOS(); arrancar(); tocar('inicio'); if (v.parentNode) v.parentNode.removeChild(v); };
+    v.addEventListener('click', quitar);
+    doc.body.appendChild(v); try { v.focus(); } catch (e) { /* nada */ }
+   }, 350);
    doc.addEventListener('visibilitychange', function () {
     if (!ctx) return;
     try { if (doc.hidden) ctx.suspend(); else if (activo) ctx.resume(); } catch (e) { /* nada */ }

@@ -149,8 +149,10 @@
   if (armado || !doc) return;
   armado = true;
   var EV = ['pointerdown', 'pointerup', 'keydown', 'touchstart', 'touchend', 'click'];
-  var f = function () {
+  var f = function (ev) {
    if (!doc) return;
+   /* Si el primer toque es el propio botón de sonido, que decida el botón (si no, se apagaría solo) */
+   if (ev && ev.target && ev.target.closest && ev.target.closest('[data-bll-sonido]')) return;
    desbloquearIOS();
    arrancar();
    /* Solo se suelta cuando el audio de verdad está sonando (iOS no acepta todos los gestos) */

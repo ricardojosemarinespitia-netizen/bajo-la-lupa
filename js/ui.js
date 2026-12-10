@@ -125,102 +125,17 @@
   return true;
  }
 
- /* Botones con estado: [data-bll-tema] y [data-bll-sonido] */
- function botones(sel, texto, activo, ocultar) {
-  if (!doc) return;
-  [].forEach.call(doc.querySelectorAll(sel), function (b) {
-   b.hidden = !!ocultar;
-   if (ocultar) return;
-   b.setAttribute('aria-pressed', activo ? 'true' : 'false');
-   var et = b.querySelector('[data-bll-etiqueta]');
-   if (et) et.textContent = texto;
-   b.setAttribute('aria-label', texto);
-  });
- }
+ /* Tema: la versión 2 es de un solo tema (claro y colorido); se deja la interfaz para no romper llamadas antiguas */
+ var tema = { iniciar: function () { if (doc && doc.documentElement) doc.documentElement.setAttribute('data-tema', 'claro'); return 'claro'; }, alternar: function () { return 'claro'; }, actual: function () { return 'claro'; } };
 
- /* Tema: data-tema="oscuro|claro" en <html> */
- var temaActual = null;
- function aplicarTema(valor, guardar) {
-  temaActual = valor === 'claro' ? 'claro' : 'oscuro';
-  if (doc && doc.documentElement) doc.documentElement.setAttribute('data-tema', temaActual);
-  if (guardar) escribir(CLAVE_TEMA, temaActual);
-  botones('[data-bll-tema]', t(temaActual === 'oscuro' ? 'temaClaro' : 'temaOscuro'), temaActual === 'oscuro');
-  return temaActual;
- }
- var tema = {
-  iniciar: function () {
-   var g = leer(CLAVE_TEMA), osc = false;
-   try { osc = !!(global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { /* claro */ }
-   return aplicarTema(g === 'claro' || g === 'oscuro' ? g : osc ? 'oscuro' : 'claro', false);
-  },
-  alternar: function () {
-   if (!temaActual) tema.iniciar();
-   var n = aplicarTema(temaActual === 'oscuro' ? 'claro' : 'oscuro', true);
-   anunciar(t(n === 'oscuro' ? 'temaOscuro' : 'temaClaro') + ' activado.');
-   return n;
-  },
-  actual: function () { return temaActual; }
- };
-
- /* Sonido: Web Audio sintetizado, apagado por defecto; sin Web Audio el botón se oculta */
- var ctxAudio = null, sonidoActivo = false, sonidoDisponible = null;
- function claseAudio() { return global.AudioContext || global.webkitAudioContext || null; }
- function sincronizarSonido() { botones('[data-bll-sonido]', t(sonidoActivo ? 'sonidoOn' : 'sonidoOff'), sonidoActivo, !sonidoDisponible); }
- function contexto() {
-  if (ctxAudio) return ctxAudio;
-  try { var C = claseAudio(); ctxAudio = C ? new C() : null; } catch (e) { ctxAudio = null; }
-  if (ctxAudio && ctxAudio.state === 'suspended' && ctxAudio.resume) ctxAudio.resume();
-  return ctxAudio;
- }
- function nota(c, frecuencia, inicio, duracion, tipo, volumen) {
-  var osc = c.createOscillator(), gan = c.createGain();
-  osc.type = tipo;
-  osc.frequency.setValueAtTime(frecuencia, inicio);
-  gan.gain.setValueAtTime(0.0001, inicio);
-  gan.gain.exponentialRampToValueAtTime(volumen, inicio + 0.01);
-  gan.gain.exponentialRampToValueAtTime(0.0001, inicio + duracion);
-  osc.connect(gan);
-  gan.connect(c.destination);
-  osc.start(inicio);
-  osc.stop(inicio + duracion + 0.02);
- }
- var SONIDOS = {
-  acierto: function (c, t0) { nota(c, 523.25, t0, 0.14, 'sine', 0.12); nota(c, 783.99, t0 + 0.11, 0.22, 'sine', 0.12); },
-  pista: function (c, t0) { nota(c, 440, t0, 0.2, 'triangle', 0.09); },
-  sello: function (c, t0) { nota(c, 110, t0, 0.22, 'square', 0.10); nota(c, 70, t0 + 0.02, 0.28, 'sine', 0.16); },
-  clic: function (c, t0) { nota(c, 660, t0, 0.04, 'square', 0.05); }
- };
+ /* Sonido: lo gestiona audio.js (música y efectos sintetizados). Aquí solo se delega para conservar la interfaz BLL.ui.sonido */
+ function A() { return BLL.audio || null; }
  var sonido = {
-  iniciar: function () {
-   try { sonidoDisponible = !!claseAudio(); sonidoActivo = sonidoDisponible && leer(CLAVE_SONIDO) === '1'; }
-   catch (e) { sonidoDisponible = sonidoActivo = false; }
-   sincronizarSonido();
-   return sonidoActivo;
-  },
-  alternar: function () {
-   try {
-    if (sonidoDisponible === null) sonido.iniciar();
-    if (!sonidoDisponible) return false;
-    sonidoActivo = !sonidoActivo;
-    escribir(CLAVE_SONIDO, sonidoActivo ? '1' : '0');
-    if (sonidoActivo) sonido.tocar('clic'); /* el contexto se crea en este gesto (política de autoplay) */
-    sincronizarSonido();
-    anunciar(sonidoActivo ? 'Sonido activado.' : 'Sonido desactivado.');
-   } catch (e) { sonidoActivo = false; sincronizarSonido(); }
-   return sonidoActivo;
-  },
-  tocar: function (nombre) {
-   if (!sonidoActivo || !SONIDOS[nombre]) return false;
-   try {
-    var c = contexto();
-    if (!c) return false;
-    if (c.state === 'suspended' && c.resume) c.resume();
-    SONIDOS[nombre](c, c.currentTime + 0.01);
-    return true;
-   } catch (e) { return false; }
-  },
-  activo: function () { return sonidoActivo; },
-  disponible: function () { return !!sonidoDisponible; }
+  iniciar: function () { return A() ? A().iniciar() : false; },
+  alternar: function () { return A() ? A().alternar() : false; },
+  tocar: function (n) { return A() ? A().tocar(n === 'clic' ? 'clic' : n) : false; },
+  activo: function () { return A() ? A().activo() : false; },
+  disponible: function () { return A() ? A().disponible() : false; }
  };
 
  /* Una sola escucha delegada: [data-bll-tema], [data-bll-sonido], [data-bll-abrir="id"], [data-bll-cerrar] */
@@ -239,5 +154,8 @@
   return true;
  }
 
- BLL.ui = { aviso: aviso, anunciar: anunciar, abrirDialogo: abrirDialogo, cerrarDialogo: cerrarDialogo, tema: tema, sonido: sonido, enfocar: enfocar, vincular: vincular };
+ /* Todas las rutas de recursos pasan por url(): el portable (un solo archivo) las resuelve con BLL.recursos (data URI). */
+ function url(r) { return (BLL.recursos && BLL.recursos[r]) || r; }
+
+ BLL.ui = { url: url, aviso: aviso, anunciar: anunciar, abrirDialogo: abrirDialogo, cerrarDialogo: cerrarDialogo, tema: tema, sonido: sonido, enfocar: enfocar, vincular: vincular };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,138 @@
+/* Bajo la Lupa · juego.css (T10). Solo tokens de base.css; sin colores propios. */
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); margin-left: auto; }
+.cabecera__marca { margin-right: 0; }
+.juego-hud { margin-block: var(--e-4); }
+.juego-hud .hud { width: 100%; }
+#contenido { padding-block: var(--e-5) var(--e-6); }
+#contenido:focus { outline: none; }
+#pantalla > section { min-width: 0; }
+.caso { max-width: 760px; }
+.pila > h2 { margin-top: var(--e-6); }
+.pila > .eyebrow { margin-top: var(--e-6); margin-bottom: calc(var(--e-2) * -1); }
+
+/* Imágenes de caso */
+.caso__figura { margin: 0; }
+.caso__figura img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--superficie); border: 1px solid var(--borde-sutil); border-radius: var(--r-3); }
+.caso__figura figcaption { margin-top: var(--e-2); font-size: var(--t-s); color: var(--texto-2); }
+.caso__objeto { display: block; width: 120px; height: 120px; object-fit: contain; }
+
+/* Mapa de casos */
+.mapa__cabeza { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--e-4); }
+.mapa__cabeza > div { flex: 1 1 14rem; min-width: 0; }
+.mapa__meta { margin: 0; color: var(--texto-2); font-size: var(--t-s); }
+.rosa { flex: none; width: 104px; height: 104px; color: var(--acento); }
+.rosa circle, .rosa path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.rosa text { fill: currentColor; font-family: var(--f-mono); font-weight: 500; font-size: 16px; }
+.mapa__lienzo { display: none; }
+.ruta { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); }
+.ruta__item { margin: 0; }
+.ruta__caso { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--e-4); align-items: center; height: 100%; }
+.ruta__caso img { width: 72px; height: 72px; object-fit: contain; }
+.ruta__caso[data-estado="bloqueado"] { border-style: dashed; color: var(--texto-2); }
+.ruta__caso[data-estado="cerrado"] { border-color: var(--exito); }
+.ruta__caso[data-estado="en-curso"] { border-color: var(--acento); }
+.ruta__texto > * { margin: 0; }
+.ruta__texto > * + * { margin-top: var(--e-2); }
+.ruta__codigo { color: var(--acento); font-size: var(--t-xs); letter-spacing: .06em; }
+.ruta__texto h2 { font-size: var(--t-l); margin-top: var(--e-1); }
+.ruta__estado { font-size: var(--t-s); }
+@media (min-width: 720px) {
+  .mapa__lienzo { display: block; }
+  .mapa__lienzo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; background: var(--superficie); border: 1px solid var(--borde-sutil); border-radius: var(--r-3); }
+}
+@media (min-width: 900px) {
+  .ruta { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
+  .ruta__caso { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .ruta__caso img { width: 96px; height: 96px; }
+  .ruta__item:nth-child(even) { margin-top: var(--e-6); }
+  .ruta__caso .boton { width: 100%; padding-inline: var(--e-2); }
+}
+
+/* Piezas del caso 3 */
+.piezas { display: grid; gap: var(--e-4); }
+.pieza { margin: 0; padding: var(--e-4); background: var(--superficie); border: 1px solid var(--borde-ui); border-radius: var(--r-2); }
+.pieza--doc { background: var(--elevada); border-radius: var(--r-1); }
+.pieza > :last-child { margin-bottom: 0; }
+.pieza h2 { margin-top: 0; }
+.pieza__cuenta { display: flex; align-items: center; gap: var(--e-2); }
+.pieza__texto { font-size: var(--t-l); line-height: 1.4; }
+blockquote.pieza__texto { margin: 0 0 var(--e-3); padding-left: var(--e-3); border-left: 3px solid var(--acento); font-size: var(--t-base); }
+.pieza__meta { color: var(--texto-2); font-size: var(--t-s); margin-bottom: var(--e-2); }
+@media (min-width: 720px) { .piezas { grid-template-columns: 1fr 1fr; } }
+
+/* Ficha y pistas del caso 2 */
+.ficha__fuente { display: block; color: var(--texto-2); font-size: var(--t-s); }
+.pistas { display: grid; gap: var(--e-2); }
+.pista__boton { width: 100%; justify-content: space-between; text-align: left; }
+.pista__boton::after { content: "+"; font-family: var(--f-mono); font-size: var(--t-l); }
+.pista__boton[aria-expanded="true"] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.pista__boton[aria-expanded="true"]::after { content: "\2212"; }
+.pista__texto { padding: var(--e-3) var(--e-4); background: var(--info-suave); border: 1px solid var(--info); border-top: 0; border-radius: 0 0 var(--r-2) var(--r-2); }
+.pista__texto > :last-child { margin-bottom: 0; }
+
+/* Opciones: notas, avisos en línea y acciones */
+.opcion__nota { display: block; margin-top: var(--e-1); font-size: var(--t-s); color: var(--texto); }
+.opcion__texto .opcion__nota::before { content: none; }
+.nota { margin: calc(var(--e-2) * -1) 0 var(--e-4); padding-left: var(--e-4); font-size: var(--t-s); }
+.cifra-linea { font-weight: 600; font-size: var(--t-l); }
+.cifra-linea:focus { outline: none; }
+.retro:focus, .cierre:focus { outline: none; }
+.accion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.accion .campo__error { flex-basis: 100%; margin: 0; }
+.accion .campo__error[hidden] { display: none; }
+.lista-comprobacion { list-style: none; margin: var(--e-3) 0 0; padding: 0; }
+.lista-comprobacion li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-1); }
+.lista-comprobacion li[data-ok="true"] .etiqueta { background: var(--exito-suave); border-color: var(--exito); }
+textarea[readonly].campo__control { background: var(--fondo); }
+
+/* Cierre de caso */
+.cierre { padding: var(--e-5); text-align: center; background: var(--superficie); border: 1px solid var(--borde-sutil); border-radius: var(--r-3); }
+.cierre > * { margin-inline: auto; }
+.cierre .fila { justify-content: center; }
+.cierre .sello__texto { font-size: 17px; letter-spacing: .06em; }
+.cierre__datos { color: var(--texto-2); font-size: var(--t-s); }
+
+/* Pausa de método */
+.movimientos { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.movimientos .tarjeta p { margin-bottom: var(--e-2); }
+.movimientos h2 { font-size: var(--t-l); margin-top: 0; }
+
+/* Resultados */
+.resultado__cifra { margin: 0; }
+.medallas { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.medalla__estado { text-align: center; white-space: normal; }
+.exp-texto { font-family: var(--f-mono); font-size: var(--t-xs); line-height: 1.5; min-height: 18rem; white-space: pre-wrap; }
+.exp-impresion { display: none; }
+.glosario__t { font-weight: 600; }
+
+/* Sonido apagado: altavoz tachado (la señal no depende del color) */
+[data-bll-sonido] { position: relative; }
+[data-bll-sonido][aria-pressed="false"] .icono { opacity: .7; }
+[data-bll-sonido][aria-pressed="false"]::after { content: ""; position: absolute; top: 50%; left: calc(var(--e-5) - .125rem); width: 1.5rem; margin-top: -1px; border-top: 2px solid currentColor; transform: rotate(-45deg); }
+
+/* D2/M4: cabecera compacta en móvil. Fila 1: marca, sonido y tema (solo icono, 44 px, con aria-label); fila 2: mapa, glosario y reiniciar. */
+@media (max-width: 479px) {
+  .cabecera__fila { gap: var(--e-2); min-height: 0; }
+  .cabecera__marca { margin-right: auto; }
+  .barra { display: contents; }
+  .barra .boton { order: 2; flex: 1 1 auto; padding-inline: var(--e-3); }
+  .barra [data-bll-sonido], .barra [data-bll-tema] { order: 1; flex: none; width: 44px; padding-inline: 0; }
+  .barra [data-bll-etiqueta] { display: none; }
+  [data-bll-sonido][aria-pressed="false"]::after { left: 50%; margin-left: -.75rem; }
+  .juego-hud { margin-block: var(--e-2); }
+  .juego-hud .hud { gap: var(--e-1) var(--e-3); padding: var(--e-2) var(--e-3); }
+  #contenido { padding-top: var(--e-4); }
+  #pantalla > section > .eyebrow:first-child { margin-top: 0; }
+  .cierre { padding: var(--e-4); }
+}
+
+@media (max-width: 359px) { .juego-hud .hud__valor { font-size: var(--t-xs); } }
+
+/* H02: al imprimir sale el <pre> con el expediente completo, no el cuadro con desplazamiento */
+@media print {
+  .cabecera, .juego-hud, .pie, .accion, .barra, .dialogo, .no-imp, .exp-texto, #exp-ayuda, label[for="exp-texto"] { display: none !important; }
+  :root, :root[data-tema] { color-scheme: light !important; } /* tinta negra también con el tema oscuro */
+  body * { background: transparent !important; color: CanvasText !important; box-shadow: none !important; }
+  .exp-impresion { display: block; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 9pt/1.45 var(--f-mono); }
+  .medallas img { display: none; }
+}

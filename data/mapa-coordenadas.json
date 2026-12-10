@@ -1,0 +1,187 @@
+{
+ "mapa": {
+  "archivo": "mapa-base-1920x1080.webp",
+  "ancho": 1920,
+  "alto": 1080,
+  "nota": "Píxeles sobre el mapa de 1920x1080, origen arriba-izquierda. \"caja\" es donde va el PNG de la estación (cuadrado); para otro tamaño, escalar proporcionalmente o usar \"caja_pct\" (porcentaje)."
+ },
+ "estaciones": [
+  {
+   "id": 1,
+   "clave": "torre-titulares",
+   "nombre": "Torre de titulares",
+   "archivo_webp": "estacion-1-512.webp",
+   "archivo_png": "estacion-1-512.png",
+   "caja": {
+    "x": 234,
+    "y": 457,
+    "ancho": 341,
+    "alto": 341
+   },
+   "caja_pct": {
+    "left": 12.188,
+    "top": 42.315,
+    "width": 17.76,
+    "height": 31.574
+   },
+   "zona_clic": {
+    "x": 273,
+    "y": 469,
+    "ancho": 264,
+    "alto": 318
+   },
+   "centro": {
+    "x": 403,
+    "y": 667
+   }
+  },
+  {
+   "id": 2,
+   "clave": "museo-imagenes",
+   "nombre": "Museo de imágenes",
+   "archivo_webp": "estacion-2-512.webp",
+   "archivo_png": "estacion-2-512.png",
+   "caja": {
+    "x": 476,
+    "y": 234,
+    "ancho": 294,
+    "alto": 294
+   },
+   "caja_pct": {
+    "left": 24.792,
+    "top": 21.667,
+    "width": 15.312,
+    "height": 27.222
+   },
+   "zona_clic": {
+    "x": 496,
+    "y": 244,
+    "ancho": 254,
+    "alto": 274
+   },
+   "centro": {
+    "x": 622,
+    "y": 406
+   }
+  },
+  {
+   "id": 3,
+   "clave": "laberinto-fuentes",
+   "nombre": "Laberinto de fuentes",
+   "archivo_webp": "estacion-3-512.webp",
+   "archivo_png": "estacion-3-512.png",
+   "caja": {
+    "x": 809,
+    "y": 553,
+    "ancho": 313,
+    "alto": 313
+   },
+   "caja_pct": {
+    "left": 42.135,
+    "top": 51.204,
+    "width": 16.302,
+    "height": 28.981
+   },
+   "zona_clic": {
+    "x": 820,
+    "y": 588,
+    "ancho": 292,
+    "alto": 242
+   },
+   "centro": {
+    "x": 966,
+    "y": 698
+   }
+  },
+  {
+   "id": 4,
+   "clave": "tribunal-evidencia",
+   "nombre": "Tribunal de la evidencia",
+   "archivo_webp": "estacion-4-512.webp",
+   "archivo_png": "estacion-4-512.png",
+   "caja": {
+    "x": 1047,
+    "y": 242,
+    "ancho": 310,
+    "alto": 310
+   },
+   "caja_pct": {
+    "left": 54.531,
+    "top": 22.407,
+    "width": 16.146,
+    "height": 28.704
+   },
+   "zona_clic": {
+    "x": 1077,
+    "y": 252,
+    "ancho": 250,
+    "alto": 289
+   },
+   "centro": {
+    "x": 1202,
+    "y": 430
+   }
+  },
+  {
+   "id": 5,
+   "clave": "faro-acreditacion",
+   "nombre": "Faro de la acreditación",
+   "archivo_webp": "estacion-5-512.webp",
+   "archivo_png": "estacion-5-512.png",
+   "caja": {
+    "x": 1397,
+    "y": 303,
+    "ancho": 325,
+    "alto": 325
+   },
+   "caja_pct": {
+    "left": 72.76,
+    "top": 28.056,
+    "width": 16.927,
+    "height": 30.093
+   },
+   "zona_clic": {
+    "x": 1444,
+    "y": 314,
+    "ancho": 232,
+    "alto": 303
+   },
+   "centro": {
+    "x": 1561,
+    "y": 512
+   }
+  }
+ ],
+ "cofre": {
+  "archivo_webp": "cofre-mapa-512.webp",
+  "archivo_png": "cofre-mapa-512.png",
+  "caja": {
+   "x": 1359,
+   "y": 613,
+   "ancho": 209,
+   "alto": 209
+  },
+  "caja_pct": {
+   "left": 70.781,
+   "top": 56.759,
+   "width": 10.885,
+   "height": 19.352
+  },
+  "zona_clic": {
+   "x": 1369,
+   "y": 620,
+   "ancho": 190,
+   "alto": 195
+  },
+  "centro": {
+   "x": 1474,
+   "y": 731
+  }
+ },
+ "rosa_de_los_vientos": {
+  "centro": {
+   "x": 179,
+   "y": 221
+  }
+ }
+}

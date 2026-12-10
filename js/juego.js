@@ -1,8 +1,8 @@
-/* Bajo la Lupa · juego.js (T10): pantallas y flujo. E: estado; V: lo transitorio. */
+/* Bajo la Lupa v2 · juego.js: pantallas y flujo (misma lógica y contenido que la v1; piel nueva: portada, mapa del tesoro, efectos y sonido). E: estado; V: lo transitorio. */
 (function () {
  'use strict';
- var B = window.BLL || {}, C = B.contenido, N = B.nucleo, U = B.ui || {}, D = document, NS = 'http://www.w3.org/2000/svg';
- if (!C || !N) return;
+ var B = window.BLL || {}, C = B.contenido, N = B.nucleo, U = B.ui || {}, FX = B.efectos || {}, M = B.mapa, PT = B.portada, D = document, NS = 'http://www.w3.org/2000/svg';
+ if (!C || !N || !PT) return;
  var CAS = ['m1', 'm2', 'm3', 'm4', 'm5'], MI = C.ui.micro, E, V, PARES = {};
  var R = { /* PENDIENTE: pasar a contenido.js */
  rosa: 'Rosa de los vientos',
@@ -11,11 +11,19 @@
  tablaRes: 'Criterios acertados: {n} de {de}', comprobarEvidencia: 'Comprobar evidencia',
  dosEvidencias: 'Selecciona exactamente dos afirmaciones.', enviar: 'Enviar argumento', calificar: 'Calificar acreditación',
  cumple: 'Cumple', pendiente: 'Pendiente', puntosCaso: 'Puntaje del caso: {p} · Intentos: {n}', puntosPaso: 'Puntaje: {p} de 0,40',
- autoras: 'Autoras', licencia: 'Licencia', ia: 'Uso de inteligencia artificial', citar: 'Cómo citar', refs: 'Referencias',
+ glosario: 'Glosario', autoras: 'Autoras', licencia: 'Licencia', ia: 'Uso de inteligencia artificial', citar: 'Cómo citar', refs: 'Referencias',
+  mision: 'Misión {n} · {nombre}', mapaAria: 'Mapa del tesoro interactivo con las cinco estaciones. Arrastra para moverte; usa los botones de zoom. Las estaciones son botones: recórrelas con la tecla Tab y ábrelas con Enter.',
+ mapaCtrl: 'Controles del mapa', acercar: 'Acercar el mapa', alejar: 'Alejar el mapa', verTodo: 'Ver todo el mapa', irActual: 'Ir a la misión actual', salida: 'Salida',
+ estacion: 'Estación {n}: {nombre}.', mapaCerrada: 'Cerrada · {puntos} puntos', mapaBloqueada: 'Bloqueada: cierra antes la misión {n}', mapaEnCurso: 'En curso', mapaDisponible: 'Disponible: ábrela',
+ cofre: 'Cofre del tesoro', cofreListo: 'Listo: ábrelo para ver tu expediente', cofreBloqueado: 'Bloqueado: cierra las cinco misiones', cofreAviso: 'El cofre se abre cuando cierras las cinco misiones.',
+ mapaAyuda: 'Arrastra para recorrer la isla. Haz clic dentro del mapa y usa la rueda para acercar, o usa los botones de zoom. Toca una estación para abrir la misión.',
+ misiones: 'Misiones', medalla: 'Medalla', verCofre: 'Ir al cofre del tesoro', saludo: '¡Hola! Soy Lupi, tu lupa detective. Te acompaño en cada misión.',
+ desbloqueada: '¡Misión {n} desbloqueada!', cofreDesb: '¡El cofre del tesoro está listo!', continuarInv: 'CONTINUAR INVESTIGACIÓN', borrarEmp: 'Borrar y empezar de nuevo',
+ altHero: 'Ilustración 3D: la lupa mascota rodeada de un periódico, un celular con mensajes, libros y un mapa del tesoro.',
  altM2: 'Fotografía impresa de archivo: una avenida muy ancha, a pleno sol, llena de una multitud pacífica vestida de blanco, vista de lejos y de espaldas.'
 };
  function f(t, d) { return String(t == null ? '' : t).replace(/\{(\w+)\}/g, function (m, k) { return d && d[k] != null ? d[k] : m;}); }
- function g(p) { return p.split('.').reduce(function (o, k) { return o[k]; }, C); }
+ function g(p) { var r = function (raiz) { return p.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, raiz); }, v = r(C); return v != null ? v : r(B); }
  function $(id) { return D.getElementById(id); }
  function corr(l) { return l.filter(function (x) { return x.correcta; })[0].id; }
  function ids(l, fn) { return l.filter(fn).map(function (x) { return x.id; }); }
@@ -25,6 +33,12 @@
  function fm(c) { return N.formato(c); }
  function sv() { N.guardar(E); }
  function snd(n) { try { U.sonido.tocar(n); } catch (e) {} }
+ function url(r) { return U.url ? U.url(r) : r; }
+ function nombreEst(id) { var d = B.mapaDatos, i = CAS.indexOf(id), e = d && d.estaciones[i]; return e ? e.nombre : ''; }
+ function redu() { return FX.reducido ? FX.reducido() : false; }
+ function lupi(est, txt) { try { FX.estadoLupi(est, txt); } catch (e) {} }
+ function azar(l) { return l[Math.floor(Math.random() * l.length)]; }
+ function haceFalta(r) { var d = B.activos && B.activos.animaciones; return !!(d && d[r]); }
  function aviso(t, tipo) { try { U.aviso(t, tipo); } catch (e) {} }
  function h(tag, a, k) {
   var e = D.createElement(tag), n, v;
@@ -43,7 +57,7 @@
  function enf(s) { var e = typeof s === 'string' ? D.querySelector(s) : s; if (e) e.focus(); return !!e; }
  function nuevaVista() {
   return {pantalla: 'ingreso', sesion: false, nombre: '', errNombre: false, sel: {}, retro: null, ar: {}, tabla: {}, ev: [], sen: [], arg: '',
-   pausaSel: {}, pausaRetro: {}, sello: null, foco: null, ultima: ''};
+   pausaSel: {}, pausaRetro: {}, sello: null, foco: null, ultima: '', mapaVisto: null, fx: null, credPrev: null, puntPrev: null, cofreAbierto: false};
  }
  function puntosCaso(id) {
   var c = E.casos[id];
@@ -52,13 +66,25 @@
  function cerrados() { return CAS.filter(function (i) { return E.casos[i].estado === 'cerrado';}).length; }
  function numActual() { var i = CAS.indexOf(E.casoActual); return V.pantalla === 'caso' && i >= 0 ? i + 1 : Math.min(5, cerrados() + 1); }
  function hud() {
-  var t = N.total(E), u = C.ui.hud, cr = E.credibilidad;
-  qa('.hud__escudo', function (e, i) { e.setAttribute('data-lleno', i < cr ? 'true' : 'false'); });
-  $('h-cred').textContent = f(u.credibilidad, {n: cr});
+  var t = N.total(E), u = C.ui.hud, cr = E.credibilidad, cap = V.pantalla === 'ingreso';
+  qa('.hud__escudo', function (e, i) {
+   var lleno = i < cr;
+   e.setAttribute('data-lleno', lleno ? 'true' : 'false');
+   e.classList.remove('hud__escudo--roto', 'hud__escudo--gana');
+   if (V.credPrev != null && cr < V.credPrev && i === cr) { void e.getBoundingClientRect(); e.classList.add('hud__escudo--roto'); }
+   if (V.credPrev != null && cr > V.credPrev && i >= V.credPrev && lleno) e.classList.add('hud__escudo--gana');
+  });
+  if (V.credPrev != null && cr < V.credPrev) { snd('escudo'); var sh = D.querySelectorAll('.hud__escudo')[cr], rc = sh && sh.getBoundingClientRect(); if (rc && FX.destello) FX.destello('escudo-credibilidad-rompe', rc.left + rc.width / 2, rc.top + rc.height / 2, 150); }
+  V.credPrev = cr;
+  $('h-cred').textContent = cr + ' de 3';
   $('h-credx').textContent = f(u.credibilidadAccesible, {n: cr});
-  $('h-punt').textContent = f(u.puntaje, {p: fm(t.cent)});
+  $('h-punt').textContent = fm(t.cent) + ' / 5,00';
+  $('h-puntx').textContent = f(u.puntaje, {p: fm(t.cent)});
+  if (V.puntPrev != null && t.cent > V.puntPrev) { var ch = $('chip-punt'); ch.classList.remove('chip--sube'); void ch.offsetWidth; ch.classList.add('chip--sube'); }
+  V.puntPrev = t.cent;
   $('h-caso').textContent = f(u.progreso, {n: numActual()});
-  $('b-mapa').hidden = !E.inicio || V.pantalla === 'ingreso' || E.pausa.activa;
+  $('h-caso').hidden = cap;
+  $('b-mapa').hidden = !E.inicio || V.pantalla === 'ingreso' || V.pantalla === 'mapa' || E.pausa.activa;
   $('b-reiniciar').hidden = !E.inicio;
  }
  function titulo(eb, t) { return [P(eb, 'eyebrow'), h('h1', {id: 't-h1', tabindex: '-1', text: t})]; }
@@ -84,8 +110,9 @@
   return fs;
  }
  function img(n, anchos, sz, w, hh, alt) {
-  return h('img', {src: 'assets/img/' + n + '-' + anchos[1] + '.webp', srcset: 'assets/img/' + n + '-' + anchos[0] + '.webp ' + anchos[0] + 'w, assets/img/' + n + '-' + anchos[1] + '.webp ' + anchos[1] + 'w',
-   sizes: sz, width: w, height: hh, alt: alt || '', decoding: 'async'});
+  var portable = !!B.recursos, a = h('img', {src: url('assets/img/' + n + '-' + anchos[1] + '.webp'), width: w, height: hh, alt: alt || '', decoding: 'async'});
+  if (!portable) { a.setAttribute('srcset', 'assets/img/' + n + '-' + anchos[0] + '.webp ' + anchos[0] + 'w, assets/img/' + n + '-' + anchos[1] + '.webp ' + anchos[1] + 'w'); a.setAttribute('sizes', sz); }
+  return a;
  }
  function sello(txt, anim) {
   var s = sv_('svg', {class: 'sello' + (anim ? ' sello--estampar' : ''), viewBox: '0 0 200 200', role: 'img', 'aria-label': txt}), t;
@@ -96,38 +123,73 @@
   return s;
  }
  function vIngreso() {
-  var u = C.ui.ingreso, s = h('section', {class: 'lectura pila', 'aria-labelledby': 't-h1'}, titulo(u.eyebrow, u.titulo));
-  s.appendChild(P(u.texto));
+  var u = C.ui.ingreso, P0 = PT, s = h('section', {class: 'portada', 'aria-labelledby': 't-h1'}), izq = dv('portada__col'), hero = dv('hero__fondo'), chips = h('ul', {class: 'chips', 'aria-label': 'Datos del recurso'});
+  izq.appendChild(h('h1', {id: 't-h1', tabindex: '-1', class: 'portada__titulo', text: P0.titulo}));
+  izq.appendChild(P(P0.subtitulo, 'portada__sub'));
+  P0.texto.forEach(function (t) { izq.appendChild(P(t, 'portada__copy')); });
+  P0.chips.forEach(function (c, i) { chips.appendChild(h('li', {class: 'chip-dato chip-dato--' + ['menta', 'cielo', 'amarillo'][i % 3], style: '--i:' + i}, [ico(['medalla', 'documento', 'balanza'][i % 3]), h('span', {text: c})])); });
+  izq.appendChild(chips);
+  var filaBtn = [h('button', {type: 'button', class: 'boton boton--cta boton--cielo', 'data-accion': 'como', 'data-bll-abrir': 'dlg-como'}, [ico('lupa'), h('span', {text: P0.botones.como})]),
+   h('button', {type: 'button', class: 'boton boton--cta boton--rosa', 'data-accion': 'refs', 'data-bll-abrir': 'dlg-ficha', 'data-ancla': 'ref-titulo'}, [ico('expediente'), h('span', {text: P0.botones.referencias})])];
   if (V.sesion && E.inicio) {
-   s.appendChild(dv('tarjeta pila', [h('p', {text: f(u.sesionGuardada, {nombre: E.nombre})}),
-    dv('fila', [btn(u.continuar, 'continuar', 'primario'), btn(u.borrarYEmpezar, 'borrar', 'secundario')])]));
-   return s;
+   izq.appendChild(dv('nombre-caja tarjeta', [h('p', {class: 'nombre-caja__texto', text: f(u.sesionGuardada, {nombre: E.nombre})}), dv('fila', [btn(R.continuarInv, 'continuar', 'primario', {class: 'boton boton--cta boton--primario'}), btn(R.borrarEmp, 'borrar', 'secundario')])]));
+   izq.appendChild(dv('fila botones-portada', filaBtn));
+  } else {
+   var inp = h('input', {class: 'campo__control nombre-input', id: 'nombre', name: 'nombre', maxlength: u.campoMax, autocomplete: 'off', placeholder: P0.nombre.marcador, 'aria-describedby': 'nombre-ayuda nombre-error', 'aria-invalid': V.errNombre ? 'true' : null});
+   inp.value = V.nombre;
+   izq.appendChild(h('form', {novalidate: true, 'data-form': 'ingreso', class: 'pila portada__form'}, [
+    dv('nombre-caja', [h('label', {class: 'campo__etiqueta', 'for': 'nombre'}, [ico('expediente'), ' ' + P0.nombre.etiqueta]), inp,
+     h('p', {class: 'campo__ayuda', id: 'nombre-ayuda', text: u.campoAyuda}),
+     h('p', {class: 'campo__error', id: 'nombre-error', role: 'alert', hidden: !V.errNombre, text: P0.nombre.error})]),
+    dv('fila botones-portada', [h('button', {type: 'submit', class: 'boton boton--cta boton--primario'}, [ico('lupa'), h('span', {text: P0.botones.comenzar})])].concat(filaBtn))]));
   }
-  var inp = h('input', {class: 'campo__control', id: 'nombre', name: 'nombre', maxlength: u.campoMax, autocomplete: 'off', 'aria-describedby': 'nombre-ayuda nombre-error', 'aria-invalid': V.errNombre ? 'true' : null});
-  inp.value = V.nombre;
-  s.appendChild(h('form', {novalidate: true, 'data-form': 'ingreso', class: 'pila'}, [
-   dv('campo', [h('label', {class: 'campo__etiqueta', 'for': 'nombre', text: u.campoEtiqueta}), h('p', {class: 'campo__ayuda', id: 'nombre-ayuda', text: u.campoAyuda}), inp,
-    h('p', {class: 'campo__error', id: 'nombre-error', role: 'alert', hidden: !V.errNombre, text: u.campoError})]),
-   dv('fila', [h('button', {type: 'submit', class: 'boton boton--primario', text: u.botonPrimario}), btn(u.botonSecundario, 'como', 'secundario', { 'data-bll-abrir': 'dlg-como'})])]));
+  /* Héroe: video 3D de Blender si existe; si no, póster; si tampoco, Lupi en SVG con objetos que orbitan */
+  var hr = FX.hero ? FX.hero() : null, vid = hr && hr.video, a = hr && hr.datos, marco = dv('hero__medio' + (hr && hr.completo ? ' hero__medio--full' : ''));
+  marco.setAttribute('role', 'img'); marco.setAttribute('aria-label', R.altHero);
+  if (vid) { marco.appendChild(vid); }
+  else if (a && a.poster) { marco.appendChild(h('img', {class: 'portada__poster', src: url(hr.ruta + a.poster), width: 1600, height: 900, alt: '', decoding: 'async'})); }
+  else {
+   marco.classList.add('hero__medio--svg');
+   marco.appendChild(dv('portada__orbita', ['\u{1F4F0}', '\u{1F4F1}', '\u{1F4DA}', '\u{1F5FA}\uFE0F', '\u2B50'].map(function (e, i) { return h('span', {class: 'orbita__obj', style: '--i:' + i, text: e}); })));
+   var lu = FX.lupiSVG ? FX.lupiSVG() : null;
+   if (lu) { lu.setAttribute('class', 'portada__lupa'); marco.appendChild(lu); }
+  }
+  hero.appendChild(marco); hero.appendChild(dv('hero__velo'));
+  s.appendChild(hero); s.appendChild(izq);
   return s;
  }
- function rosa(l) {
-  var s = sv_('svg', {class: 'rosa', viewBox: '0 0 120 120', role: 'img', 'aria-label': R.rosa + ': ' + l.join(', ')});
-  sv_('circle', {cx: 60, cy: 60, r: 34}, s);
-  sv_('path', {d: 'M60 22 66 60 60 98 54 60ZM22 60 60 54 98 60 60 66Z'}, s);
-  [[60, 14], [108, 64], [60, 116], [12, 64]].forEach(function (p, i) { var t = sv_('text', {x: p[0], y: p[1], 'text-anchor': 'middle'}, s); t.textContent = l[i];});
-  return s;
+ function introMapa(alFin) {
+  var v = FX.activo ? FX.activo('mapa-intro', 'intro__video', true) : null, c, b, fin;
+  if (!v) return false;
+  c = dv('intro', [v]); c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Introducción: vuelo sobre la isla del tesoro');
+  b = h('button', {type: 'button', class: 'boton boton--primario intro__saltar', text: 'Saltar introducción'});
+  c.appendChild(b); D.body.appendChild(c); window.setTimeout(function () { b.focus(); }, 60);
+  fin = function () { if (!c.parentNode) return; c.classList.add('intro--sale'); window.setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 400); alFin(); };
+  b.addEventListener('click', fin); v.addEventListener('ended', fin); v.addEventListener('error', fin, true); window.setTimeout(fin, 11000);
+  return true;
  }
  function vMapa() {
-  var m = C.ui.mapa, s = h('section', {class: 'pila', 'aria-labelledby': 't-h1'}), ol = h('ol', {class: 'ruta'});
-  s.appendChild(dv('mapa__cabeza', [h('div', {}, titulo(m.eyebrow, m.titulo).concat([h('p', {class: 'mapa__meta', text: f(m.contador, {n: cerrados()})}), h('p', {class: 'mapa__meta', text: f(m.analista, {nombre: E.nombre})})])), rosa(m.puntosCardinales)]));
-  s.appendChild(h('div', {class: 'mapa__lienzo', 'aria-hidden': 'true'}, [img('mapa', [800, 1600], '(min-width:1120px) 1072px, 100vw', 1600, 1067)]));
+  var m = C.ui.mapa, cer = cerrados(), s = h('section', {class: 'pila mapa-pantalla', 'aria-labelledby': 't-h1'}), ol = h('ol', {class: 'ruta'}), vis = V.mapaVisto, animar = -1, nueva = 0;
+  if (vis == null && !V.introVista) {
+   V.introVista = true;
+   if (introMapa(function () { if (V.pantalla === 'mapa') { V.ultima = ''; render(); } })) return h('section', {class: 'pila mapa-pantalla', 'aria-labelledby': 't-h1'}, titulo(m.eyebrow, m.titulo));
+  }
+  if (vis == null) { animar = 0; nueva = 1; } else if (cer > vis) { animar = cer; nueva = cer + 1; }
+  var casos = CAS.map(function (id, i) { var st = E.casos[id].estado; return {id: id, n: i + 1, estado: st, puntos: fm(puntosCaso(id))}; });
+  s.appendChild(dv('mapa__cabeza', [h('div', {}, titulo(m.eyebrow, m.titulo).concat([h('p', {class: 'mapa__meta', text: f(m.contador, {n: cer})}), h('p', {class: 'mapa__meta', text: f(m.analista, {nombre: E.nombre})})]))]));
+  var T = {aria: R.mapaAria, controles: R.mapaCtrl, acercar: R.acercar, alejar: R.alejar, verTodo: R.verTodo, irActual: R.irActual, salida: R.salida, estacion: R.estacion,
+   cerrada: R.mapaCerrada, bloqueada: R.mapaBloqueada, enCurso: R.mapaEnCurso, disponible: R.mapaDisponible, cofre: R.cofre, cofreListo: R.cofreListo, cofreBloqueado: R.cofreBloqueado, ayuda: R.mapaAyuda};
+  s.appendChild(M.vista({casos: casos, cerrados: cer, animar: animar, nueva: nueva, textos: T, reducido: redu(), alVer: function () {
+   if (nueva) { snd('desbloqueo'); var msg = nueva > 5 ? R.cofreDesb : f(R.desbloqueada, {n: nueva}); lupi('feliz', msg); try { U.anunciar(msg); } catch (e) {} FX.confeti && FX.confeti({n: 40, y: window.innerHeight * 0.45, abanico: 3.2, fuerza: 380}); }
+  }}));
+  V.mapaVisto = cer;
+  s.appendChild(H2(R.misiones));
   CAS.forEach(function (id, i) {
-   var ca = C.casos[id], st = E.casos[id].estado, bl = st === 'bloqueado';
+   var ca = C.casos[id], st = E.casos[id].estado, bl = st === 'bloqueado', est = B.mapaDatos.estaciones[i];
    var tx = st === 'cerrado' ? f(m.estados.cerrado, {puntos: fm(puntosCaso(id))}) : bl ? f(m.estados.bloqueado, {n: i}) : st === 'en-curso' ? m.estados.enCurso : m.estados.disponible;
-   ol.appendChild(h('li', {class: 'ruta__item'}, [h('article', {class: 'tarjeta ruta__caso', 'data-estado': st}, [
-    h('img', {src: 'assets/img/caso-' + (i + 1) + '-objeto-720.webp', width: 720, height: 720, alt: '', loading: 'lazy', decoding: 'async'}),
-    dv('ruta__texto pila', [P(ca.codigo, 'codigo ruta__codigo'), H2(ca.titulo),
+   ol.appendChild(h('li', {class: 'ruta__item', style: '--i:' + i}, [h('article', {class: 'tarjeta ruta__caso', 'data-estado': st}, [
+    h('img', {src: url('assets/v2/' + est.archivo), width: 512, height: 512, alt: '', loading: 'lazy', decoding: 'async'}),
+    dv('ruta__texto pila', [P(f(R.mision, {n: i + 1, nombre: est.nombre}), 'codigo ruta__codigo'), H2(ca.titulo),
      h('p', {class: 'ruta__estado'}, [ico(st === 'cerrado' ? 'sello' : bl ? 'reloj' : 'lupa'), ' ' + tx]),
      btn(f(MI.abrirSiguiente, {n: i + 1}), 'abrir', bl ? 'secundario' : 'primario', { 'data-caso': id, 'aria-disabled': bl ? 'true' : null})])])]));
 });
@@ -136,9 +198,13 @@
   return s;
  }
  function cabCaso(id, ca) {
-  var k = titulo(ca.codigo, ca.titulo), n = id.slice(1), fig;
-  if (ca.etiqueta) k.push(h('p', {}, [h('span', {class: 'etiqueta' + (id === 'm2' ? ' etiqueta--acento' : ''), text: ca.etiqueta})]));
-  if (id === 'm5') k.push(h('img', {class: 'caso__objeto', src: 'assets/img/caso-5-objeto-720.webp', width: 720, height: 720, alt: '', decoding: 'async'}));
+  var k = titulo(ca.codigo, ca.titulo), n = id.slice(1), fig, est = B.mapaDatos.estaciones[+n - 1], ex = [], cab;
+  if (ca.etiqueta) ex.push(h('p', {}, [h('span', {class: 'etiqueta' + (id === 'm2' ? ' etiqueta--acento' : ''), text: ca.etiqueta})]));
+  cab = dv('caso__cabeza', [h('img', {class: 'caso__estacion', src: url('assets/v2/' + est.archivo), width: 512, height: 512, alt: '', decoding: 'async'}),
+   dv('caso__titulos', [h('p', {class: 'caso__mision', text: f(R.mision, {n: n, nombre: est.nombre})}), k[0], k[1]].concat(ex))]);
+  if (id === 'm1' && FX.activo) { var cel = FX.activo('celular-notificaciones', 'caso__deco'); if (cel) cab.appendChild(cel); }
+  k = [cab];
+  if (id === 'm5') k.push(h('img', {class: 'caso__objeto', src: url('assets/img/caso-5-objeto-720.webp'), width: 720, height: 720, alt: '', decoding: 'async'}));
   else {
    fig = h('figure', {class: 'caso__figura'}, [img('caso-' + n + '-escena', [600, 1200], '(min-width:800px) 760px, 100vw', 1200, 800, id === 'm2' ? R.altM2 : '')]);
    if (ca.pieImagen) fig.appendChild(h('figcaption', {text: ca.pieImagen}));
@@ -147,9 +213,13 @@
   return k;
  }
  function cierre(id) {
-  var ca = C.casos[id], c = E.casos[id], i = CAS.indexOf(id), fila = [btn(MI.volverMapa, 'mapa', 'secundario')];
-  fila.push(id === 'm5' ? btn(ca.verExpediente, 'resultados', 'primario') : btn(f(MI.abrirSiguiente, {n: i + 2}), 'abrir', 'primario', { 'data-caso': CAS[i + 1]}));
-  return h('div', {class: 'cierre pila', id: 'cierre', tabindex: '-1'}, [sello(MI.casoCerrado, V.sello === id),
+  var ca = C.casos[id], c = E.casos[id], i = CAS.indexOf(id), fila = [btn(MI.volverMapa, 'mapa', 'secundario')], med = N.medallas(E)[i], vid = FX.activo ? FX.activo('medalla-girando-' + (i + 1), 'medalla-giro') : null;
+  fila.push(id === 'm5' ? btn(R.verCofre, 'mapa', 'primario', {class: 'boton boton--cta boton--primario'}) : btn(f(MI.abrirSiguiente, {n: i + 2}), 'abrir', 'primario', { 'data-caso': CAS[i + 1]}));
+  if (id === 'm5') fila.push(btn(ca.verExpediente, 'resultados', 'secundario'));
+  var medalla = dv('cierre__medalla' + (med && med.obtenida ? ' cierre__medalla--ok' : ''), [vid || h('img', {class: 'medalla-giro', src: url('assets/img/medalla-' + (i + 1) + '-320.webp'), width: 320, height: 320, alt: '', decoding: 'async'}),
+   h('p', {class: 'cierre__medalla-txt', text: med ? (med.obtenida ? R.medalla + ': ' + med.nombre + (med.distincion ? ' · ' + C.ui.resultados.medallaDistincion : '') : (id === 'm5' ? C.ui.resultados.medallaQuizNoObtenida : C.ui.resultados.medallaNoObtenida)) : ''})]);
+  var sv3 = V.sello === id && FX.activo ? FX.activo('sello-aprobado', 'cierre__sello-video', true) : null;
+  return h('div', {class: 'cierre pila', id: 'cierre', tabindex: '-1'}, [sv3 ? dv('', [sv3, h('span', {class: 'solo-lectores', text: MI.casoCerrado})]) : sello(MI.casoCerrado, V.sello === id), medalla,
    id === 'm4' ? P(ca.retro.cierre) : null,
    P(f(R.puntosCaso, {p: fm(puntosCaso(id)), n: c.intentos}), 'cierre__datos'),
    dv('fila', fila)]);
@@ -263,6 +333,8 @@
  function vPausa() {
   var p = C.pausa, u = C.ui.pausa, lista = N.pausaLista(E), mov = h('div', {class: 'movimientos'});
   var s = h('section', {class: 'lectura pila', 'aria-labelledby': 't-h1'}, [h('figure', {class: 'caso__figura'}, [img('pausa-escena', [600, 1200], '(min-width:800px) 720px, 100vw', 1200, 800)])].concat(titulo(u.eyebrow, p.titulo)));
+  var late = FX.activo ? FX.activo('escudo-credibilidad-late', 'pausa-escudo') : null;
+  if (late) s.insertBefore(late, s.firstChild);
   s.appendChild(P(p.texto));
   p.movimientos.forEach(function (m, i) { mov.appendChild(h('article', {class: 'tarjeta'}, [P(String(i + 1), 'codigo'), H2(m.titulo), P(m.texto)]));});
   s.appendChild(mov);
@@ -287,7 +359,7 @@
   s.appendChild(P('«' + C.meta.lema + '»', 'lema'));
   s.appendChild(H2(C.expediente.medallas));
   N.medallas(E).forEach(function (m, i) {
-   med.appendChild(h('figure', {class: 'medalla', 'data-estado': m.obtenida ? 'obtenida' : 'perdida'}, [h('img', {src: 'assets/img/medalla-' + (i + 1) + '-320.webp', width: 320, height: 320, alt: '', loading: 'lazy', decoding: 'async'}),
+   med.appendChild(h('figure', {class: 'medalla', 'data-estado': m.obtenida ? 'obtenida' : 'perdida', style: '--i:' + i}, [(m.obtenida && FX.activo && FX.activo('medalla-girando-' + (i + 1), 'medalla-giro')) || h('img', {class: 'medalla-giro', src: url('assets/img/medalla-' + (i + 1) + '-320.webp'), width: 320, height: 320, alt: '', decoding: 'async'}),
     h('figcaption', {class: 'medalla__nombre', text: m.nombre}), h('span', {class: 'medalla__estado etiqueta' + (m.obtenida ? ' etiqueta--acierto' : ''), text: m.obtenida ? u.medallaObtenida : m.caso === 'm5' ? u.medallaQuizNoObtenida : u.medallaNoObtenida}),
     m.distincion ? h('span', {class: 'medalla__estado etiqueta etiqueta--acento', text: u.medallaDistincion}) : null]));
 });
@@ -307,18 +379,37 @@
   return s;
  }
  function pantallaActual() { return V.pantalla === 'ingreso' ? 'ingreso' : E.pausa.activa ? 'pausa' : V.pantalla; }
+ function sacudir() { var s = D.querySelector('#pantalla > section'); if (s) { s.classList.remove('sacude'); void s.offsetWidth; s.classList.add('sacude'); } }
+ function estrellas() { if (FX.destello) FX.destello('estrella-confeti', window.innerWidth / 2, window.innerHeight * 0.42, Math.min(window.innerWidth, 560)); }
+ function correrFx(t) {
+  var i;
+  if (t === 'acierto') { snd('acierto'); if (FX.confeti) FX.confeti({n: 60, y: window.innerHeight * 0.55}); estrellas(); lupi('feliz', azar(['¡Bien visto, detective!', '¡Eso es evidencia!', '¡Buen ojo!', '¡Así se verifica!'])); }
+  else if (t === 'sello') {
+   i = CAS.indexOf(V.sello); snd('sello');
+   if (i >= 0 && N.medallas(E)[i].obtenida) window.setTimeout(function () { snd('medalla'); }, 450);
+   if (FX.confeti) FX.confeti({n: 130}); estrellas(); lupi('feliz', azar(['¡Misión cumplida!', '¡Caso cerrado!', '¡Qué buen trabajo!']));
+  } else if (t === 'error') { snd('error'); sacudir(); lupi('triste', azar(['Uy, revisa otra vez.', 'Mira las pistas con calma.', 'Casi. Verifica antes de decidir.'])); }
+  else if (t === 'pista') { snd('pista'); lupi('pensando', azar(['Hmm… busca la fuente.', 'Contrasta con otra fuente.', 'Fíjate en quién lo publica.'])); }
+  else if (t === 'fin') { snd('fin'); if (FX.lluvia) FX.lluvia(); lupi('feliz', '¡Lo lograste, detective!'); }
+ }
  function render() {
-  var p = pantallaActual(), cl = p + ':' + (p === 'caso' ? E.casoActual : ''), ct = $('pantalla'), cambio = cl !== V.ultima, fo = V.foco;
-  V.ultima = cl; V.foco = null;
+  var p = pantallaActual(), cl = p + ':' + (p === 'caso' ? E.casoActual : ''), ct = $('pantalla'), cambio = cl !== V.ultima, fo = V.foco, fx = V.fx, n;
+  V.ultima = cl; V.foco = null; V.fx = null;
+  D.body.setAttribute('data-pantalla', p);
   hud();
   ct.textContent = '';
-  ct.appendChild({ingreso: vIngreso, mapa: vMapa, caso: vCaso, pausa: vPausa, resultados: vResultados }[p]());
+  if (p !== 'mapa' && M) M.limpiar();
+  n = {ingreso: vIngreso, mapa: vMapa, caso: vCaso, pausa: vPausa, resultados: vResultados }[p]();
+  if (cambio && p !== 'ingreso') n.classList.add('pantalla-nueva');
+  ct.appendChild(n);
   if (cambio) window.scrollTo(0, 0);
   if (!(fo && enf(fo)) && cambio) enf('#t-h1');
+  if (fx) correrFx(fx);
  }
  function reiniciar() {
   N.borrarTodo();
   E = N.crearEstado(); N.prepararPartida(E, C); V = nuevaVista();
+  if (M) M.olvidar();
   qa('input,textarea,select', function (i) { if (i.type === 'checkbox' || i.type === 'radio') i.checked = false; else i.value = '';});
   qa('dialog', function (d) { if (d.open && U.cerrarDialogo) U.cerrarDialogo(d);});
   qa('.avisos > *', function (a) { a.remove();});
@@ -326,9 +417,14 @@
   window.setTimeout(function () { enf('#t-h1');}, 80);
  }
  function abrir(id) {
-  var i = CAS.indexOf(id);
+  var i = CAS.indexOf(id), b;
   if (i < 0) return;
-  if (E.casos[id].estado === 'bloqueado') { aviso(f(C.ui.mapa.bloqueadoAviso, {n: i}), 'aviso'); return; }
+  if (E.casos[id].estado === 'bloqueado') {
+   b = D.querySelector('.estacion[data-caso="' + id + '"]');
+   if (b) { b.classList.remove('estacion--sacude'); void b.offsetWidth; b.classList.add('estacion--sacude'); }
+   snd('error'); lupi('triste', f(C.ui.mapa.bloqueadoAviso, {n: i}));
+   aviso(f(C.ui.mapa.bloqueadoAviso, {n: i}), 'aviso'); return;
+  }
   N.abrirCaso(E, id); V.pantalla = 'caso'; V.sel = {}; V.retro = null; V.ar = {}; V.sello = null; sv(); render();
  }
  function fin(ok, k) { var u = C.ui.resultados; aviso(ok ? u[k] : u.avisoNoCopiado, ok ? 'exito' : 'aviso'); }
@@ -337,13 +433,22 @@
   borrar: reiniciar,
   'reiniciar-ok': function () { if (U.cerrarDialogo) U.cerrarDialogo('dlg-reinicio'); reiniciar();},
   mapa: function () { V.pantalla = 'mapa'; render();},
-  resultados: function () { V.pantalla = 'resultados'; render();},
+  resultados: function () { V.pantalla = 'resultados'; V.fx = 'fin'; render();},
+  cofre: function (b) {
+   if (cerrados() < 5) { b.classList.remove('cofre--sacude'); void b.offsetWidth; b.classList.add('cofre--sacude'); snd('error'); lupi('triste', R.cofreAviso); aviso(R.cofreAviso, 'aviso'); return; }
+   if (b.classList.contains('cofre--abriendo')) return;
+   b.classList.add('cofre--abriendo'); snd('cofre'); lupi('feliz', '¡El tesoro!');
+   var im = b.querySelector('.cofre__img'), cv = FX.activo ? FX.activo('cofre-abriendo', 'estacion__img', true) : null;
+   if (im && cv) { cv.setAttribute('style', im.getAttribute('style')); im.parentNode.replaceChild(cv, im); }
+   if (FX.confeti) { FX.confeti({n: 100, x: b.getBoundingClientRect().left + b.offsetWidth / 2, y: b.getBoundingClientRect().top + b.offsetHeight / 3}); }
+   window.setTimeout(function () { V.pantalla = 'resultados'; V.fx = 'fin'; render(); }, redu() ? 500 : 2400);
+  },
   abrir: function (b) { abrir(b.getAttribute('data-caso'));},
   pista: function (b) {
    var id = b.getAttribute('data-id'), c = E.casos.m2, a = c.extras.pistas = c.extras.pistas || [], p = $('pista-' + id), on = b.getAttribute('aria-expanded') === 'true';
    b.setAttribute('aria-expanded', on ? 'false' : 'true'); p.hidden = on;
    if (on || a.indexOf(id) > -1) return;
-   a.push(id); sv(); snd('clic');
+   a.push(id); sv(); snd('pista');
    if (a.length === 3) { V.foco = '[data-id="' + id + '"]'; render(); } else $('pistas-n').textContent = f(R.pistasN, {n: a.length});
 },
   comprobar: function () {
@@ -351,11 +456,11 @@
    if (m1 ? !(sel.titular && sel.sub) : !sel) { err('err-dec', MI.sinSeleccion); return; }
    r = N.responderCaso(E, id, sel); sv(); V.retro = null;
    if (r.error) V.sel = {};
-   else if (r.correcto) { V.sel = {}; snd(r.cerrado ? 'sello' : 'acierto'); if (r.cerrado) V.sello = id; V.foco = '#retro'; }
+   else if (r.correcto) { V.sel = {}; V.fx = r.cerrado ? 'sello' : 'acierto'; if (r.cerrado) V.sello = id; V.foco = '#retro'; }
    else {
     V.sel = m1 && sel.titular === 'm1-t1' ? {titular: sel.titular} : {};
     V.retro = r.coherente ? {tipo: 'aviso', texto: C.casos.m1.retro.coherenteNoCorrecta} : {tipo: 'pista', texto: r.pista};
-    snd('pista'); V.foco = '#retro';
+    V.fx = 'error'; V.foco = '#retro';
    }
    render();
 },
@@ -363,37 +468,37 @@
    if (!V.sen.length) { err('err-sen', MI.sinSeleccion); return; }
    N.calificarSenales(E, V.sen); E.casos.m1.extras.senalesSel = V.sen.slice(); V.sen = []; sv();
    if (E.casos.m1.estado === 'cerrado') V.sello = 'm1';
-   snd('sello'); V.foco = '#cierre'; render();
+   V.fx = 'sello'; V.foco = '#cierre'; render();
 },
   tabla: function () {
    var ca = C.casos.m3, c = E.casos.m3, n;
    if (ca.tabla.some(function (x) { return !V.tabla[x.id];})) { err('err-tab', MI.sinSeleccion); return; }
    n = ca.tabla.filter(function (x) { return V.tabla[x.id] === x.respuesta;}).length;
    c.extras.tablaResp = Object.assign({}, V.tabla); N.registrarActividad(E, 'm3', 'tabla', {n: n, de: ca.tabla.length});
-   V.tabla = {}; sv(); snd(n === ca.tabla.length ? 'acierto' : 'pista'); V.foco = '#tabla-res'; render();
+   V.tabla = {}; sv(); V.fx = n === ca.tabla.length ? 'acierto' : 'pista'; V.foco = '#tabla-res'; render();
 },
   evidencia: function () {
    if (V.ev.length !== 2) { err('err-ev', R.dosEvidencias); return; }
    var r = N.responderEvidencias(E, V.ev); sv(); V.ev = [];
-   if (!r.error) { snd(r.puntos === 40 ? 'acierto' : 'pista'); V.foco = '#ev-res'; }
+   if (!r.error) { V.fx = r.puntos === 40 ? 'acierto' : 'pista'; V.foco = '#ev-res'; }
    render();
 },
   argumento: function () {
    var a = C.casos.m4.argumento, ta = $('arg'), r = N.enviarArgumento(E, ta.value);
    if (!r.enviado) { if (r.faltan != null) { err('err-arg', f(a.faltan, {n: r.faltan})); ta.setAttribute('aria-invalid', 'true'); enf(ta); } return; }
    V.arg = ''; sv(); if (r.cerrado) V.sello = 'm4';
-   snd('sello'); V.foco = '#cierre'; render();
+   V.fx = 'sello'; V.foco = '#cierre'; render();
 },
   actividad: function (b) {
    var cl = b.getAttribute('data-clave'), id = cl === 'metodo' ? 'm2' : 'm4', a = C.casos[id][cl], o = V.sel[cl] && bus(a.opciones, V.sel[cl]);
    if (!o) { err('err-' + cl, MI.sinSeleccion); return; }
    if (o.correcta) N.registrarActividad(E, id, cl, o.id); else V.ar[cl] = o.retro;
-   V.sel[cl] = null; sv(); snd(o.correcta ? 'acierto' : 'pista'); V.foco = '#act, #cierre'; render();
+   V.sel[cl] = null; sv(); V.fx = o.correcta ? 'acierto' : 'pista'; V.foco = '#act, #cierre'; render();
 },
   quiz: function () {
    var pend = N.quizPendientes(E);
    if (pend.length) { err('err-quiz', f(C.casos.m5.faltan, {lista: pend.join(', ')})); enf('input[name="' + E.quiz.preguntas[pend[0] - 1].id + '"]'); return; }
-   N.calificarQuiz(E); sv(); V.sello = 'm5'; snd('sello'); V.foco = '#quiz-res'; render();
+   N.calificarQuiz(E); sv(); V.sello = 'm5'; V.fx = 'sello'; V.foco = '#quiz-res'; render();
 },
   pausa: function () {
    var p = C.pausa.preguntas.filter(function (q) { return E.pausa.correctas.indexOf(q.id) < 0;}), pri = null;
@@ -402,7 +507,7 @@
     var r = N.responderPausa(E, q.id, V.pausaSel[q.id]);
     if (r.correcto) delete V.pausaRetro[q.id]; else { V.pausaRetro[q.id] = r.retro; V.pausaSel[q.id] = null; pri = pri || '#retro-' + q.id; }
  });
-   sv(); snd(pri ? 'pista' : 'acierto'); V.foco = pri || '#cierre'; render();
+   sv(); V.fx = pri ? 'error' : 'acierto'; V.foco = pri || '#cierre'; render();
 },
   retomar: function () { if (!N.completarPausa(E)) return; V.pausaSel = {}; V.pausaRetro = {}; V.retro = null; sv(); render();},
   copiar: function () {
@@ -451,20 +556,21 @@
   v = ($('nombre').value || '').trim();
   if (!v) { V.errNombre = true; $('nombre').setAttribute('aria-invalid', 'true'); $('nombre-error').hidden = false; enf('#nombre'); return; }
   N.iniciarPartida(E, v, C); V.sesion = false; V.nombre = '';
-  abrir('m1');
+  sv(); V.pantalla = 'mapa'; V.fx = null; snd('inicio'); if (FX.confeti) FX.confeti({n: 70}); lupi('feliz', f('¡Vamos, {nombre}! Empieza por la estación 1.', {nombre: v}));
+  render();
  }
  function dialogos() {
-  var u = C.ui.reinicio, m = C.meta, ol = h('ol'), dl = h('dl'), c = $('dlg-ficha-c'), ul = h('ul', {class: 'referencias'}), lic = P(m.licencia), ci = h('p');
+  var u = C.ui.reinicio, m = C.meta, ol = h('ol'), dl = h('dl', {class: 'glosario'}), c = $('dlg-ficha-c'), ul = h('ul', {class: 'referencias'}), lic = P(m.licencia), ci = h('p');
   C.comoFunciona.forEach(function (t) { ol.appendChild(h('li', {text: t}));});
   $('dlg-como-c').appendChild(ol);
   C.glosario.forEach(function (x) { dl.appendChild(h('dt', {text: x.termino})); dl.appendChild(h('dd', {text: x.definicion}));});
-  $('dlg-glosario-c').appendChild(dl);
   $('dlg-reinicio-c').appendChild(dv('pila', [P(u.texto), dv('fila', [btn(u.confirmar, 'reiniciar-ok', 'primario'), btn(u.cancelar, 'cancelar', 'secundario', { 'data-bll-cerrar': ''})])]));
-  /* innerHTML: solo texto de contenido.js */
+  /* innerHTML: solo texto de contenido.js y de guia-docente.js (generado desde la guía de v1) */
   ci.innerHTML = m.comoCitar;
   C.referencias.forEach(function (r) { var li = h('li', {class: 'referencia'}); li.innerHTML = r.html; ul.appendChild(li);});
-  [P(m.titulo + ': ' + m.subtitulo, 'lema'), h('h3', {text: R.autoras}), P(m.autoras.join(', ') + '.'), P(m.programa + ' · ' + m.universidad + ' · ' + m.anio),
-   h('h3', {text: R.licencia}), lic, h('h3', {text: R.ia}), P(m.declaracionIA), h('h3', {text: R.citar}), ci, h('h3', {text: R.refs}), ul].forEach(function (n) { c.appendChild(n);});
+  [h('h3', {text: R.glosario}), dl, P(m.titulo + ': ' + m.subtitulo, 'lema'), h('h3', {text: R.autoras}), P(m.autoras.join(', ') + '.'), P(m.programa + ' · ' + m.universidad + ' · ' + m.anio),
+   h('h3', {text: R.licencia}), lic, h('h3', {text: R.ia}), P(m.declaracionIA), h('h3', {text: R.citar}), ci, h('h3', {id: 'ref-titulo', tabindex: '-1', text: R.refs}), ul].forEach(function (n) { c.appendChild(n);});
+  if (B.guiaDocente) $('dlg-docente-c').innerHTML = B.guiaDocente;
  }
  function iniciar() {
   qa('[data-t]', function (e) { e.textContent = g(e.getAttribute('data-t'));});
@@ -474,18 +580,26 @@
   if (U.tema) U.tema.iniciar();
   if (U.sonido) U.sonido.iniciar();
   if (U.vincular) U.vincular();
+  if (FX.vincular) FX.vincular();
   var guardado = N.cargar();
   E = guardado && guardado.inicio ? guardado : N.crearEstado();
   N.prepararPartida(E, C);
   V = nuevaVista(); V.sesion = !!E.inicio;
+  if (E.inicio) V.mapaVisto = cerrados();
+  if (FX.montarLupi) FX.montarLupi($('lupi-host'));
   D.addEventListener('click', function (ev) {
-   var b = ev.target.closest && ev.target.closest('[data-accion]'), a = b && A[b.getAttribute('data-accion')];
+   var b = ev.target.closest && ev.target.closest('[data-accion]'), a = b && A[b.getAttribute('data-accion')], c = ev.target.closest && ev.target.closest('button, .opcion, .casilla, a[href]'), an = ev.target.closest && ev.target.closest('[data-ancla]');
+   if (c && !(c.matches('[data-bll-sonido]'))) snd('clic');
    if (a) a(b);
+   if (an) window.setTimeout(function () { var t = $(an.getAttribute('data-ancla')); if (t && t.scrollIntoView) { t.scrollIntoView({block: 'start'}); } }, 80);
+   var l = ev.target.closest && ev.target.closest('.guia a[href^="#g-"], #dlg-docente-c a[href^="#g-"]');
+   if (l) { ev.preventDefault(); var t2 = $(l.getAttribute('href').slice(1)); if (t2 && t2.scrollIntoView) t2.scrollIntoView({block: 'start'}); }
 });
   D.addEventListener('change', alCambiar);
   D.addEventListener('input', alEscribir);
   D.addEventListener('submit', alEnviar);
   render();
+  if (!V.sesion) window.setTimeout(function () { lupi('feliz', R.saludo); }, 900);
  }
  iniciar();
 })();

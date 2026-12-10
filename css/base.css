@@ -1,0 +1,636 @@
+/* =========================================================================
+   Bajo la Lupa · base.css · sistema de diseño (tarea T03)
+   Fuente: PLAN_MAESTRO.md sección 1. Los colores solo viven en los tokens.
+   Marcado de cada componente: comentario al inicio de su bloque.
+   Tema: data-tema="oscuro|claro" en <html>; sin atributo, prefers-color-scheme.
+   Zona siempre oscura: clase .zona-oscura.
+   ========================================================================= */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Tipografía */
+  --f-titular: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-texto: "Atkinson Hyperlegible Next", system-ui, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --t-l: 1.25rem;
+  --t-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --t-2xl: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  --t-3xl: clamp(2.75rem, 1.6rem + 6vw, 5.5rem);
+  /* Espaciado (base 4) */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px; --e-9: 96px;
+  /* Forma y movimiento */
+  --r-1: 4px; --r-2: 10px; --r-3: 16px;
+  --contenedor: 1120px;
+  --lectura: 720px;
+  --d-estado: 150ms; --d-entrada: 250ms; --d-sello: 400ms;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+  /* Zonas seguras */
+  --seg-sup: env(safe-area-inset-top, 0px);
+  --seg-der: env(safe-area-inset-right, 0px);
+  --seg-inf: env(safe-area-inset-bottom, 0px);
+  --seg-izq: env(safe-area-inset-left, 0px);
+}
+
+/* Tema claro «Papel de expediente» (predeterminado sin preferencia oscura) */
+:root,
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #F4EEE2;
+  --superficie: #FFFCF5;
+  --elevada: #EAE1CF;
+  --borde-sutil: #D2C7B2;
+  --borde-ui: #7B7262;
+  --texto: #17202A;
+  --texto-2: #4B5563;
+  --acento: #7A4E00;
+  --boton-primario: #17202A;
+  --sobre-acento: #F4EEE2;
+  --alerta: #A3261B;
+  --exito: #1B6445;
+  --info: #1B5489;
+  --foco: #1B5489;
+  --alerta-suave: #F7DAD4;
+  --exito-suave: #D5EBDD;
+  --info-suave: #D8E6F3;
+  --acento-suave: #F3E3BD;
+  --sombra: 0 8px 24px rgb(0 0 0 / .08);
+  --velo: rgb(0 0 0 / .6);
+}
+
+/* Tema oscuro «Archivo nocturno» */
+:root[data-tema="oscuro"],
+.zona-oscura {
+  color-scheme: dark;
+  --fondo: #0F151C;
+  --superficie: #18212B;
+  --elevada: #222E3B;
+  --borde-sutil: #33414F;
+  --borde-ui: #6F7E8F;
+  --texto: #F4EEE2;
+  --texto-2: #B9B2A3;
+  --acento: #E0AE4F;
+  --boton-primario: #E0AE4F;
+  --sobre-acento: #0F151C;
+  --alerta: #FF8A7A;
+  --exito: #6FD3A6;
+  --info: #8CBEEE;
+  --foco: #FFD27A;
+  --alerta-suave: #3A1E1F;
+  --exito-suave: #16332A;
+  --info-suave: #172C40;
+  --acento-suave: #352A14;
+  --sombra: 0 8px 24px rgb(0 0 0 / .25);
+  --velo: rgb(0 0 0 / .6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --fondo: #0F151C;
+    --superficie: #18212B;
+    --elevada: #222E3B;
+    --borde-sutil: #33414F;
+    --borde-ui: #6F7E8F;
+    --texto: #F4EEE2;
+    --texto-2: #B9B2A3;
+    --acento: #E0AE4F;
+    --boton-primario: #E0AE4F;
+    --sobre-acento: #0F151C;
+    --alerta: #FF8A7A;
+    --exito: #6FD3A6;
+    --info: #8CBEEE;
+    --foco: #FFD27A;
+    --alerta-suave: #3A1E1F;
+    --exito-suave: #16332A;
+    --info-suave: #172C40;
+    --acento-suave: #352A14;
+    --sombra: 0 8px 24px rgb(0 0 0 / .25);
+    --velo: rgb(0 0 0 / .6);
+  }
+}
+.zona-oscura { background: var(--fondo); color: var(--texto); }
+
+/* ---------- 2. Reinicio y base tipográfica ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--e-8);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--f-texto);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  font-weight: 400;
+  padding-left: var(--seg-izq);
+  padding-right: var(--seg-der);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { margin: 0 0 var(--e-4); font-weight: 600; text-wrap: balance; }
+h1, h2 { font-family: var(--f-titular); font-optical-sizing: auto; line-height: 1.1; }
+h1 { font-size: var(--t-2xl); }
+h2 { font-size: var(--t-xl); }
+h3 { font-family: var(--f-texto); font-size: var(--t-l); line-height: 1.25; }
+h4 { font-family: var(--f-texto); font-size: var(--t-base); line-height: 1.3; }
+p, ul, ol, dl, figure, blockquote { margin: 0 0 var(--e-4); }
+p, li, dd { max-width: 68ch; }
+ul, ol { padding-left: 1.4em; }
+li + li { margin-top: var(--e-1); }
+img, svg, video { max-width: 100%; height: auto; }
+strong, b { font-weight: 600; }
+em, i, cite { font-style: italic; }
+small { font-size: var(--t-s); }
+hr { border: 0; border-top: 1px solid var(--borde-sutil); margin: var(--e-6) 0; }
+code, kbd, samp, .codigo { font-family: var(--f-mono); font-weight: 500; font-size: .92em; }
+.cifra { font-family: var(--f-titular); font-weight: 600; font-size: var(--t-2xl); line-height: 1; }
+.lema { font-family: var(--f-titular); font-weight: 600; font-size: var(--t-xl); line-height: 1.2; }
+:target { scroll-margin-top: var(--e-8); }
+::selection { background: var(--acento); color: var(--fondo); }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- 3. Maquetación ---------- */
+.contenedor {
+  width: 100%;
+  max-width: var(--contenedor);
+  margin-inline: auto;
+  padding-inline: var(--e-4);
+}
+.lectura { max-width: var(--lectura); }
+.pila > * + * { margin-top: var(--e-4); }
+.fila { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
+.rejilla { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.solo-lectores {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[hidden] { display: none !important; }
+@media (min-width: 720px) { .contenedor { padding-inline: var(--e-5); } }
+@media (min-width: 1024px) { .contenedor { padding-inline: var(--e-6); } }
+
+/* Cabecera común */
+.cabecera {
+  padding-top: var(--seg-sup);
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde-sutil);
+}
+.cabecera__fila {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--e-3) var(--e-5);
+  min-height: 64px;
+  padding-block: var(--e-2);
+}
+.cabecera__marca {
+  font-family: var(--f-titular); font-weight: 600; font-size: var(--t-l);
+  color: var(--texto); text-decoration: none; margin-right: auto;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.cabecera__nav { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); list-style: none; margin: 0; padding: 0; }
+.cabecera__nav li { margin: 0; }
+.cabecera__nav a {
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  color: var(--texto-2); text-decoration: none; font-size: var(--t-s);
+}
+.cabecera__nav a:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 4. Iconos (sprite en parciales/iconos.html) ---------- */
+/* <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-lupa"/></svg> */
+.icono {
+  width: 1.25em; height: 1.25em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+  vertical-align: -0.2em;
+}
+.icono--l { width: 2rem; height: 2rem; }
+
+/* ---------- 5. Saltar al contenido ---------- */
+/* <a class="saltar" href="#contenido">Saltar al contenido</a> */
+.saltar {
+  position: absolute; left: var(--e-4); top: -100px; z-index: 100;
+  padding: var(--e-3) var(--e-4);
+  background: var(--boton-primario); color: var(--sobre-acento);
+  border-radius: var(--r-2); font-weight: 600; text-decoration: none;
+}
+.saltar:focus { top: calc(var(--seg-sup) + var(--e-2)); }
+
+/* ---------- 6. Eyebrow y etiqueta ---------- */
+/* <p class="eyebrow">PROPÓSITO</p>  Sin adornos antes ni después. */
+.eyebrow {
+  margin: 0 0 var(--e-2);
+  font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs);
+  text-transform: uppercase; letter-spacing: .08em; line-height: 1.4;
+  color: var(--acento);
+}
+.eyebrow::before, .eyebrow::after { content: none; }
+
+/* <span class="etiqueta">5 casos</span> · variantes --acierto --pista --aviso --acento */
+.etiqueta {
+  display: inline-flex; align-items: center; gap: var(--e-1);
+  padding: 2px var(--e-2);
+  border: 1px solid var(--borde-ui); border-radius: var(--r-1);
+  background: transparent; color: var(--texto);
+  font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs);
+  line-height: 1.5;
+}
+.etiqueta--acierto { background: var(--exito-suave); border-color: var(--exito); }
+.etiqueta--pista { background: var(--info-suave); border-color: var(--info); }
+.etiqueta--aviso { background: var(--alerta-suave); border-color: var(--alerta); }
+.etiqueta--acento { background: var(--acento-suave); border-color: var(--acento); }
+
+/* ---------- 7. Enlace ---------- */
+.enlace, .contenido a:not([class]) {
+  color: var(--acento);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.enlace:hover { text-decoration-thickness: 2px; }
+
+/* ---------- 8. Botón ---------- */
+/* Deshabilitado: aria-disabled="true" (sigue enfocable). */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: 44px; min-width: 44px;
+  padding: var(--e-2) var(--e-5);
+  border: 1px solid transparent; border-radius: var(--r-2);
+  font-family: var(--f-texto); font-weight: 600; font-size: var(--t-base); line-height: 1.2;
+  text-align: center; text-decoration: none; cursor: pointer;
+  background: transparent; color: var(--texto);
+  transition: background-color var(--d-estado) var(--curva), border-color var(--d-estado) var(--curva), transform var(--d-estado) var(--curva);
+  -webkit-tap-highlight-color: transparent;
+}
+.boton--primario { background: var(--boton-primario); color: var(--sobre-acento); border-color: var(--boton-primario); }
+.boton--primario:hover { background: color-mix(in srgb, var(--boton-primario) 86%, var(--texto)); border-color: color-mix(in srgb, var(--boton-primario) 86%, var(--texto)); }
+.boton--secundario { border-color: var(--borde-ui); background: var(--superficie); }
+.boton--secundario:hover { background: var(--elevada); }
+.boton--fantasma { color: var(--acento); padding-inline: var(--e-3); }
+.boton--fantasma:hover { background: var(--acento-suave); }
+.boton:active { transform: translateY(1px); }
+.boton[aria-disabled="true"], .boton:disabled {
+  background: transparent; color: var(--texto-2);
+  border-color: var(--borde-ui); border-style: dashed;
+  cursor: not-allowed; transform: none;
+}
+.boton[aria-disabled="true"]:hover { background: transparent; }
+.boton--bloque { width: 100%; }
+
+/* ---------- 9. Tarjeta y expediente ---------- */
+/* <article class="tarjeta"> */
+.tarjeta {
+  padding: var(--e-5);
+  background: var(--superficie);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--r-2);
+}
+.tarjeta > :last-child { margin-bottom: 0; }
+.tarjeta--elevada { background: var(--elevada); box-shadow: var(--sombra); }
+
+/* <section class="expediente"><p class="expediente__codigo codigo">EXP-01</p> ...
+   Panel papel con pestaña de carpeta. */
+.expediente {
+  position: relative;
+  margin-top: var(--e-6);
+  padding: var(--e-6) var(--e-5) var(--e-5);
+  background: var(--superficie);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 0 var(--r-3) var(--r-3) var(--r-3);
+  box-shadow: var(--sombra);
+}
+.expediente__codigo {
+  position: absolute; left: -1px; bottom: 100%;
+  margin: 0; padding: var(--e-1) var(--e-4);
+  background: var(--superficie);
+  border: 1px solid var(--borde-sutil); border-bottom: 0;
+  border-radius: var(--r-2) var(--r-2) 0 0;
+  color: var(--acento); font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase;
+}
+.expediente > :last-child { margin-bottom: 0; }
+.expediente__ficha { display: grid; grid-template-columns: max-content 1fr; gap: var(--e-1) var(--e-4); margin: 0 0 var(--e-4); }
+.expediente__ficha dt { color: var(--texto-2); font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+.expediente__ficha dd { margin: 0; }
+
+/* ---------- 10. Opción y casilla ---------- */
+/* <fieldset class="grupo"><legend>…</legend>
+     <label class="opcion"><input type="radio" name="g" value="id"><span class="opcion__letra" aria-hidden="true">A</span><span class="opcion__texto">…</span></label>
+   El <label> es el único objetivo de clic. Estado «descartada»: aria-disabled="true"
+   en el label + <span class="opcion__estado etiqueta">Ya la descartaste</span>.
+   Estados de resultado: .opcion--correcta / .opcion--incorrecta (con texto dentro). */
+.grupo { border: 0; margin: 0 0 var(--e-5); padding: 0; min-width: 0; }
+.grupo > legend { padding: 0; margin-bottom: var(--e-3); font-weight: 600; font-size: var(--t-l); line-height: 1.3; max-width: 60ch; }
+.opcion, .casilla {
+  position: relative;
+  display: flex; align-items: flex-start; gap: var(--e-3);
+  min-height: 44px;
+  margin: 0 0 var(--e-2);
+  padding: var(--e-3) var(--e-4);
+  background: var(--superficie);
+  border: 1px solid var(--borde-ui); border-radius: var(--r-2);
+  cursor: pointer;
+  transition: background-color var(--d-estado) var(--curva), border-color var(--d-estado) var(--curva);
+  -webkit-tap-highlight-color: transparent;
+}
+.opcion:hover, .casilla:hover { background: var(--elevada); }
+.opcion input, .casilla input {
+  flex: none; width: 1.25rem; height: 1.25rem; margin: 2px 0 0;
+  accent-color: var(--acento); cursor: pointer;
+}
+.opcion__letra {
+  flex: none; min-width: 1.5em;
+  font-family: var(--f-mono); font-weight: 500; color: var(--acento);
+}
+.opcion__texto { flex: 1 1 auto; min-width: 0; }
+.opcion__estado { flex: none; align-self: center; }
+.opcion:has(input:checked), .casilla:has(input:checked) {
+  background: var(--elevada);
+  border-color: var(--acento);
+  box-shadow: inset 4px 0 0 var(--acento);
+}
+.opcion:has(input:focus-visible), .casilla:has(input:focus-visible) {
+  outline: 3px solid var(--foco); outline-offset: 2px;
+}
+.opcion[aria-disabled="true"], .casilla[aria-disabled="true"] {
+  background: transparent; border-style: dashed; color: var(--texto-2);
+  cursor: not-allowed; pointer-events: none;
+}
+.opcion--correcta { background: var(--exito-suave); border-color: var(--exito); }
+.opcion--incorrecta { background: var(--alerta-suave); border-color: var(--alerta); }
+
+/* ---------- 11. Campo ---------- */
+/* <div class="campo"><label class="campo__etiqueta" for="x">Nombre o alias</label>
+     <p class="campo__ayuda" id="x-ayuda">…</p>
+     <input class="campo__control" id="x" aria-describedby="x-ayuda x-error">
+     <p class="campo__error" id="x-error" hidden>…</p></div>
+   Error: aria-invalid="true" en el control. */
+.campo { margin-bottom: var(--e-5); }
+.campo__etiqueta { display: block; margin-bottom: var(--e-1); font-weight: 600; }
+.campo__ayuda { margin: 0 0 var(--e-2); color: var(--texto-2); font-size: var(--t-s); }
+.campo__control {
+  display: block; width: 100%; min-height: 44px;
+  padding: var(--e-2) var(--e-3);
+  background: var(--superficie); color: var(--texto);
+  border: 1px solid var(--borde-ui); border-radius: var(--r-2);
+  font: inherit; line-height: 1.5;
+}
+textarea.campo__control { min-height: 9rem; resize: vertical; }
+.campo__control::placeholder { color: var(--texto-2); opacity: 1; }
+.campo__control:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-color: var(--foco); }
+.campo__control[aria-invalid="true"] { border-color: var(--alerta); box-shadow: inset 4px 0 0 var(--alerta); }
+.campo__error { margin: var(--e-2) 0 0; color: var(--alerta); font-weight: 600; font-size: var(--t-s); }
+.campo__contador { margin: var(--e-1) 0 0; color: var(--texto-2); font-family: var(--f-mono); font-size: var(--t-xs); }
+
+/* ---------- 12. Retroalimentación ---------- */
+/* <div class="retro retro--acierto"><p class="retro__titulo"><svg class="icono" …><use href="#i-sello"/></svg> Acierto</p><p>…</p></div>
+   Iconos: acierto #i-sello · pista #i-lupa · aviso #i-escudo. Contenedor vivo: aria-live="polite". */
+.retro {
+  margin: var(--e-4) 0;
+  padding: var(--e-4) var(--e-5);
+  background: var(--info-suave);
+  border: 1px solid var(--info); border-left-width: 6px;
+  border-radius: var(--r-2);
+  animation: entrar var(--d-entrada) var(--curva);
+}
+.retro > :last-child { margin-bottom: 0; }
+.retro__titulo {
+  display: flex; align-items: center; gap: var(--e-2);
+  margin: 0 0 var(--e-2);
+  font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs);
+  text-transform: uppercase; letter-spacing: .08em; color: var(--info);
+}
+.retro--acierto { background: var(--exito-suave); border-color: var(--exito); }
+.retro--acierto .retro__titulo { color: var(--exito); }
+.retro--pista { background: var(--info-suave); border-color: var(--info); }
+.retro--pista .retro__titulo { color: var(--info); }
+.retro--aviso { background: var(--alerta-suave); border-color: var(--alerta); }
+.retro--aviso .retro__titulo { color: var(--alerta); }
+
+/* ---------- 13. Sello ---------- */
+/* <svg class="sello" viewBox="0 0 200 200" role="img" aria-label="Caso cerrado">
+     <circle class="sello__anillo" cx="100" cy="100" r="92"/>
+     <circle class="sello__anillo sello__anillo--fino" cx="100" cy="100" r="78"/>
+     <text class="sello__texto" x="100" y="108" text-anchor="middle">CASO CERRADO</text></svg>
+   Para animar el estampado se añade la clase .sello--estampar. */
+.sello {
+  display: block; width: 8rem; height: 8rem; margin-inline: auto;
+  color: var(--alerta);
+  transform: rotate(-6deg);
+  transform-origin: center;
+}
+.sello__anillo { fill: none; stroke: currentColor; stroke-width: 5; }
+.sello__anillo--fino { stroke-width: 1.5; }
+.sello__texto {
+  fill: currentColor;
+  font-family: var(--f-mono); font-weight: 500; font-size: 20px; letter-spacing: .12em;
+}
+.sello--estampar { animation: sellar var(--d-sello) var(--curva) both; }
+@keyframes sellar {
+  0% { opacity: 0; transform: rotate(-6deg) scale(1.6); }
+  70% { opacity: 1; transform: rotate(-6deg) scale(.96); }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 14. HUD ---------- */
+/* <div class="hud" role="group" aria-label="…"><p class="hud__item"><span class="hud__rotulo">Credibilidad</span>
+     <span class="hud__escudos" aria-hidden="true"><svg class="icono hud__escudo" data-lleno="true|false">…</svg></span>
+     <span class="hud__valor">3 de 3</span></p>… */
+.hud {
+  display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-5); align-items: center;
+  padding: var(--e-2) var(--e-4);
+  background: var(--superficie);
+  border: 1px solid var(--borde-sutil); border-radius: var(--r-2);
+}
+.hud__item { display: flex; align-items: center; gap: var(--e-2); margin: 0; }
+.hud__rotulo { font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--texto-2); }
+.hud__escudos { display: inline-flex; gap: 2px; color: var(--acento); }
+.hud__escudo { width: 1.25rem; height: 1.25rem; }
+.hud__escudo[data-lleno="true"] { fill: var(--acento-suave); }
+.hud__escudo[data-lleno="false"] { color: var(--borde-ui); stroke-dasharray: 2 2.5; }
+.hud__valor { font-family: var(--f-mono); font-weight: 500; font-size: var(--t-s); }
+
+/* ---------- 15. Progreso ---------- */
+/* <ol class="progreso" aria-label="Avance por casos">
+     <li class="progreso__paso" data-estado="cerrado|actual|disponible|bloqueado">
+       <span class="progreso__num">1</span><span class="progreso__texto">Caso 1</span>
+       <span class="progreso__estado">Cerrado</span></li>…</ol> */
+.progreso { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--e-2); list-style: none; margin: 0 0 var(--e-5); padding: 0; }
+.progreso__paso {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  margin: 0; padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--borde-ui); border-radius: var(--r-2);
+  background: var(--superficie); min-width: 0;
+}
+.progreso__num { font-family: var(--f-titular); font-weight: 600; font-size: var(--t-l); line-height: 1; }
+.progreso__texto { font-size: var(--t-xs); color: var(--texto-2); }
+.progreso__estado { font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; }
+.progreso__paso[data-estado="cerrado"] { background: var(--exito-suave); border-color: var(--exito); }
+.progreso__paso[data-estado="cerrado"] .progreso__estado { color: var(--exito); }
+.progreso__paso[data-estado="actual"] { background: var(--acento-suave); border-color: var(--acento); box-shadow: inset 0 4px 0 var(--acento); }
+.progreso__paso[data-estado="actual"] .progreso__estado { color: var(--acento); }
+.progreso__paso[data-estado="bloqueado"] { border-style: dashed; color: var(--texto-2); background: transparent; }
+@media (max-width: 479px) {
+  .progreso { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e-1); }
+  .progreso__paso { padding: var(--e-2); }
+  .progreso__texto { display: none; }
+  .progreso__estado { font-size: 0.6875rem; letter-spacing: 0; overflow-wrap: anywhere; }
+}
+
+/* ---------- 16. Aviso flotante ---------- */
+/* <div class="avisos"> (lo crea ui.js, fijo arriba, apila)
+     <div class="aviso-flotante aviso-flotante--exito" role="status"><strong class="aviso-flotante__rotulo">Acierto</strong>
+       <span class="aviso-flotante__texto">…</span><button class="aviso-flotante__cerrar" type="button">Cerrar</button></div></div>
+   Variantes: --info (por defecto), --exito, --pista, --aviso. Arriba, no abajo, para no chocar con la barra del navegador embebido. */
+.avisos {
+  position: fixed; z-index: 60;
+  top: calc(var(--seg-sup) + var(--e-3)); left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: var(--e-2);
+  width: min(92vw, 28rem); pointer-events: none;
+}
+.aviso-flotante {
+  pointer-events: auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  background: var(--elevada); color: var(--texto);
+  border: 1px solid var(--borde-ui); border-left: 6px solid var(--info);
+  border-radius: var(--r-2); box-shadow: var(--sombra);
+  animation: entrar var(--d-entrada) var(--curva);
+}
+.aviso-flotante--exito { border-left-color: var(--exito); }
+.aviso-flotante--pista { border-left-color: var(--info); }
+.aviso-flotante--aviso { border-left-color: var(--alerta); }
+.aviso-flotante__rotulo { font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; }
+.aviso-flotante--exito .aviso-flotante__rotulo { color: var(--exito); }
+.aviso-flotante--info .aviso-flotante__rotulo, .aviso-flotante--pista .aviso-flotante__rotulo { color: var(--info); }
+.aviso-flotante--aviso .aviso-flotante__rotulo { color: var(--alerta); }
+.aviso-flotante__texto { flex: 1 1 12rem; font-size: var(--t-s); }
+.aviso-flotante__cerrar {
+  flex: none; min-height: 44px; min-width: 44px; padding: var(--e-1) var(--e-3);
+  background: transparent; color: var(--acento); font: inherit; font-size: var(--t-s); font-weight: 600;
+  border: 1px solid var(--borde-ui); border-radius: var(--r-2); cursor: pointer;
+}
+.aviso-flotante__cerrar:hover { background: var(--superficie); }
+html.dialogo-abierto { overflow: hidden; }
+
+/* ---------- 17. Diálogo ---------- */
+/* <dialog class="dialogo" id="d" aria-labelledby="d-t">
+     <div class="dialogo__cabeza"><h2 id="d-t" class="dialogo__titulo">…</h2>
+       <button class="dialogo__cerrar" aria-label="Cerrar"><svg …#i-cerrar/></button></div>
+     <div class="dialogo__cuerpo">…</div></dialog> */
+.dialogo {
+  width: min(92vw, 40rem); max-height: 90vh; max-height: 90dvh;
+  margin: auto; padding: 0;
+  background: var(--elevada); color: var(--texto);
+  border: 1px solid var(--borde-ui); border-radius: var(--r-3);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.dialogo[open] { display: flex; flex-direction: column; animation: entrar var(--d-entrada) var(--curva); }
+.dialogo::backdrop { background: var(--velo); }
+.dialogo__cabeza {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-3);
+  padding: var(--e-4) var(--e-5);
+  border-bottom: 1px solid var(--borde-sutil);
+}
+.dialogo__titulo { margin: 0; font-size: var(--t-l); }
+.dialogo__cerrar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin: -8px -12px -8px 0;
+  background: transparent; color: var(--texto);
+  border: 1px solid transparent; border-radius: var(--r-2); cursor: pointer;
+}
+.dialogo__cerrar:hover { background: var(--superficie); border-color: var(--borde-ui); }
+.dialogo__cuerpo { padding: var(--e-5); overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(var(--e-5) + var(--seg-inf)); }
+.dialogo__cuerpo > :last-child { margin-bottom: 0; }
+
+/* ---------- 18. Medalla ---------- */
+/* <figure class="medalla" data-estado="obtenida|perdida"><img src="…" alt="" width="160" height="160">
+     <figcaption class="medalla__nombre">Ojo clínico</figcaption>
+     <span class="medalla__estado etiqueta">Obtenida</span></figure> */
+.medalla {
+  display: flex; flex-direction: column; align-items: center; gap: var(--e-2);
+  margin: 0; padding: var(--e-4);
+  text-align: center;
+  background: var(--superficie);
+  border: 1px solid var(--borde-sutil); border-radius: var(--r-2);
+}
+.medalla img { width: 96px; height: 96px; object-fit: contain; }
+.medalla__nombre { font-weight: 600; font-size: var(--t-s); }
+.medalla[data-estado="obtenida"] { border-color: var(--acento); background: var(--acento-suave); }
+.medalla[data-estado="perdida"] { border-style: dashed; color: var(--texto-2); }
+.medalla[data-estado="perdida"] img { filter: grayscale(1); opacity: .45; }
+
+/* ---------- 19. Tabla ---------- */
+/* <div class="tabla-envoltura" role="region" aria-labelledby="cap" tabindex="0">
+     <table class="tabla"><caption id="cap">…</caption><thead><tr><th scope="col">…
+   La envoltura desplaza la tabla sin romper el reflujo a 320 px. */
+.tabla-envoltura { overflow-x: auto; margin: 0 0 var(--e-5); border: 1px solid var(--borde-sutil); border-radius: var(--r-2); }
+.tabla { width: 100%; border-collapse: collapse; font-size: var(--t-s); background: var(--superficie); }
+.tabla caption { padding: var(--e-3) var(--e-4); text-align: left; font-weight: 600; font-size: var(--t-base); caption-side: top; }
+.tabla th, .tabla td { padding: var(--e-3) var(--e-4); text-align: left; vertical-align: top; border-top: 1px solid var(--borde-sutil); }
+.tabla thead th { background: var(--elevada); font-family: var(--f-mono); font-weight: 500; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+.tabla tbody th { font-weight: 600; }
+.tabla tbody tr:nth-child(even) { background: var(--fondo); }
+.tabla-envoltura:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* ---------- 20. Referencia (APA 7, sangría francesa) ---------- */
+/* <ul class="referencias"><li class="referencia">Autor, A. (2019). <i>Título</i>. <a class="enlace" href="…">URL</a></li> */
+.referencias { list-style: none; margin: 0 0 var(--e-5); padding: 0; }
+.referencia { margin: 0 0 var(--e-3); padding-left: 2rem; text-indent: -2rem; max-width: 72ch; overflow-wrap: anywhere; }
+
+/* ---------- 21. Pie ---------- */
+/* <footer class="pie"><div class="contenedor">…</div></footer> */
+.pie {
+  margin-top: var(--e-8);
+  padding: var(--e-6) 0 calc(var(--e-6) + var(--seg-inf));
+  background: var(--superficie);
+  border-top: 1px solid var(--borde-sutil);
+  color: var(--texto-2); font-size: var(--t-s);
+}
+.pie p { margin-bottom: var(--e-2); }
+.pie a { color: var(--acento); text-underline-offset: 3px; }
+.pie__enlaces { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-5); list-style: none; margin: 0; padding: 0; }
+.pie__enlaces a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+/* ---------- 22. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .retro, .dialogo[open], .aviso-flotante, .sello--estampar { animation-name: aparecer; }
+  .boton:active { transform: none; }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* ---------- 23. Pantallas pequeñas ---------- */
+@media (max-width: 479px) {
+  .expediente { padding: var(--e-5) var(--e-4) var(--e-4); }
+  .expediente__ficha { grid-template-columns: 1fr; gap: 0; }
+  .expediente__ficha dd { margin-bottom: var(--e-2); }
+  .tarjeta { padding: var(--e-4); }
+  .boton { white-space: normal; }
+}
+
+/* ---------- 24. Impresión básica ---------- */
+@media print {
+  .saltar, .avisos { display: none !important; }
+  body { background: Canvas; color: CanvasText; }
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bajo la Lupa: El misterio de las noticias falsas</title>
+<meta name="description" content="Recurso Educativo Abierto para grados 9.º a 11.º. Cinco casos de verificación de información para aprender a demostrar si un contenido es confiable antes de compartirlo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F151C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Bajo la Lupa">
+<meta property="og:title" content="Bajo la Lupa: El misterio de las noticias falsas">
+<meta property="og:description" content="Entra a la Unidad de Verificación, examina las pistas de cinco casos y decide con evidencia. Recurso Educativo Abierto de Lengua Castellana.">
+<meta property="og:image" content="assets/img/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Escritorio nocturno con una lupa de latón sobre carpetas de manila y el título Bajo la Lupa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bajo la Lupa: El misterio de las noticias falsas">
+<meta name="twitter:description" content="Cinco casos para aprender a verificar antes de compartir.">
+<meta name="twitter:image" content="assets/img/og-1200x630.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/icono-192.png">
+<script>
+/* Aplica el tema guardado en la pestaña antes de pintar, para evitar el destello. */
+(function () {
+  try {
+    var t = window.sessionStorage.getItem('bll.tema');
+    if (t === 'claro' || t === 'oscuro') document.documentElement.setAttribute('data-tema', t);
+  } catch (e) { /* sin almacenamiento: se sigue la preferencia del sistema */ }
+})();
+</script>
+<link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M14.8 14.8 20.5 20.5"/></symbol>
+  <symbol id="i-expediente" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9.5l2 2.5h8A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/><path d="M3 10.5h18"/></symbol>
+  <symbol id="i-sello" viewBox="0 0 24 24"><path d="M10 3.5h4V9l3 2.5V14H7v-2.5L10 9z"/><path d="M5 17.5h14V20.5H5z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 19 5.5V11c0 4.5-3 8-7 10-4-2-7-5.5-7-10V5.5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+  <symbol id="i-balanza" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7 2.5 13h5zM19 7l-2.5 6h5z"/><path d="M2.5 13a2.5 2.5 0 0 0 5 0M16.5 13a2.5 2.5 0 0 0 5 0"/></symbol>
+  <symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera cabecera--landing">
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__marca" href="index.html" aria-label="Bajo la Lupa, inicio">Bajo la Lupa</a>
+    <nav aria-label="Principal">
+      <ul class="cabecera__nav">
+        <li><a href="#metodo">El método</a></li>
+        <li><a href="#casos">Los casos</a></li>
+        <li><a href="#docentes">Para docentes</a></li>
+        <li><a href="#ficha">Ficha y referencias</a></li>
+      </ul>
+    </nav>
+    <div class="fila cabecera__acciones">
+      <button type="button" class="boton boton--fantasma" data-bll-tema aria-pressed="false">
+        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg>
+        <span data-bll-etiqueta>Tema oscuro</span>
+      </button>
+      <a class="boton boton--primario" href="juego.html">Abrir el juego</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- Portada: siempre en tokens oscuros -->
+  <section class="portada zona-oscura" aria-labelledby="titulo-portada">
+    <picture class="portada__imagen">
+      <source media="(max-width: 640px)" type="image/avif" srcset="assets/img/hero-escritorio-vertical-900.avif">
+      <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/hero-escritorio-vertical-900.webp">
+      <source type="image/avif" srcset="assets/img/hero-escritorio-800.avif 800w, assets/img/hero-escritorio-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/hero-escritorio-800.webp 800w, assets/img/hero-escritorio-1600.webp 1600w" sizes="100vw">
+      <img src="assets/img/hero-escritorio-1600.webp" width="1600" height="900" fetchpriority="high" decoding="async"
+           alt="Escritorio nocturno de una unidad de verificación: una lupa de latón sobre carpetas de manila, un sello de caucho con su almohadilla carmín y un teléfono con la pantalla encendida.">
+    </picture>
+    <div class="portada__velo" aria-hidden="true"></div>
+    <div class="contenedor portada__contenido">
+      <p class="eyebrow">RECURSO EDUCATIVO ABIERTO · GRADOS 9.º A 11.º</p>
+      <h1 id="titulo-portada" class="portada__titulo">Bajo la Lupa</h1>
+      <p class="portada__subtitulo">El misterio de las noticias falsas</p>
+      <p class="portada__entrada">Cada día recibes titulares, imágenes y cadenas que nadie ha comprobado. Aquí no se trata de adivinar cuáles son falsos: se trata de aprender a demostrarlo. Entra a la Unidad de Verificación, examina las pistas de cinco casos y decide con evidencia.</p>
+      <div class="fila portada__acciones">
+        <a class="boton boton--primario" href="juego.html">Abrir el primer caso</a>
+        <a class="boton boton--secundario" href="docente.html">Ver la guía docente</a>
+      </div>
+      <ul class="portada__datos" aria-label="Datos del recurso">
+        <li class="etiqueta">Lengua Castellana</li>
+        <li class="etiqueta">5 casos · 5,00 puntos</li>
+        <li class="etiqueta">Una sesión de clase</li>
+        <li class="etiqueta">Funciona sin internet</li>
+        <li class="etiqueta">No guarda ni envía datos</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Qué vas a aprender -->
+  <section class="seccion" id="proposito" aria-labelledby="titulo-proposito">
+    <div class="contenedor rejilla-dos">
+      <div class="lectura">
+        <p class="eyebrow">PROPÓSITO</p>
+        <h2 id="titulo-proposito">Leer con criterio también es una competencia</h2>
+        <p>La alfabetización mediática e informacional (AMI) es el conjunto de competencias que permite buscar, evaluar, usar y crear información de manera crítica y ética (Wilson et al., 2011). Este recurso trabaja cuatro de ellas con casos concretos:</p>
+      </div>
+      <ol class="competencias">
+        <li>Reconocer señales de alerta en un titular o en una cadena.</li>
+        <li>Rastrear el contexto original de una imagen.</li>
+        <li>Contrastar lo que circula en redes con fuentes que se pueden verificar.</li>
+        <li>Sostener una decisión con evidencia y por escrito.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- El método -->
+  <section class="seccion seccion--banda" id="metodo" aria-labelledby="titulo-metodo">
+    <div class="contenedor">
+      <div class="lectura">
+        <p class="eyebrow">CUATRO MOVIMIENTOS</p>
+        <h2 id="titulo-metodo">Antes de compartir, cuatro movimientos</h2>
+        <p>El método de los cuatro movimientos (SIFT, por su sigla en inglés) fue propuesto por Mike Caulfield (2019) para evaluar contenidos en línea en pocos minutos:</p>
+      </div>
+      <ol class="movimientos">
+        <li class="tarjeta"><strong>Detente.</strong> Si un contenido te alarma o te indigna, esa emoción es la primera señal para frenar.</li>
+        <li class="tarjeta"><strong>Investiga la fuente.</strong> Averigua quién lo publica y qué respaldo tiene antes de leerlo a fondo.</li>
+        <li class="tarjeta"><strong>Busca mejor cobertura.</strong> Sal de la publicación y revisa qué dicen otras fuentes confiables sobre lo mismo. A esto se le llama lectura lateral (Wineburg y McGrew, 2019).</li>
+        <li class="tarjeta"><strong>Rastrea el contexto original.</strong> Ubica dónde y cuándo apareció por primera vez la cita, el dato o la imagen.</li>
+      </ol>
+      <aside class="nota tarjeta" aria-label="Nota sobre los tipos de información falsa">
+        <p><strong>Nota.</strong> No toda información falsa se comparte con mala intención. Wardle y Derakhshan (2017) distinguen entre <em>información errónea</em> (falsa, compartida sin intención de dañar), <em>desinformación</em> (falsa, compartida a sabiendas para dañar) e <em>información maliciosa</em> (verdadera, usada para dañar). Por eso en este recurso se habla de desinformación y no solo de “noticias falsas”.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Los casos -->
+  <section class="seccion" id="casos" aria-labelledby="titulo-casos">
+    <div class="contenedor">
+      <div class="lectura">
+        <p class="eyebrow">CINCO EXPEDIENTES</p>
+        <h2 id="titulo-casos">Los casos</h2>
+      </div>
+      <ol class="casos">
+        <li class="caso">
+          <article class="tarjeta">
+            <img src="assets/img/caso-1-objeto-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+            <h3>Caso 1 · El titular sospechoso</h3>
+            <p>Tres titulares llegan al grupo del curso. Solo uno reúne varias señales de alerta.</p>
+            <p><span class="etiqueta">Material simulado con fines didácticos</span></p>
+          </article>
+        </li>
+        <li class="caso">
+          <article class="tarjeta">
+            <img src="assets/img/caso-2-objeto-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+            <h3>Caso 2 · La imagen fuera de contexto</h3>
+            <p>Una fotografía real de Bogotá, tomada en 2008, circuló en 2019 como si fuera de ese día.</p>
+            <p><span class="etiqueta etiqueta--acento">Caso real · Colombia</span></p>
+          </article>
+        </li>
+        <li class="caso">
+          <article class="tarjeta">
+            <img src="assets/img/caso-3-objeto-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+            <h3>Caso 3 · El laberinto de las fuentes</h3>
+            <p>Una publicación viral frente a un documento institucional: qué se puede comprobar en cada uno.</p>
+            <p><span class="etiqueta">Material simulado con fines didácticos</span></p>
+          </article>
+        </li>
+        <li class="caso">
+          <article class="tarjeta">
+            <img src="assets/img/caso-4-objeto-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+            <h3>Caso 4 · El veredicto</h3>
+            <p>Un rumor recorre el salón. Decide qué se puede afirmar y arguméntalo por escrito.</p>
+            <p><span class="etiqueta">Material simulado con fines didácticos</span></p>
+          </article>
+        </li>
+        <li class="caso">
+          <article class="tarjeta">
+            <img src="assets/img/caso-5-objeto-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+            <h3>Caso 5 · La acreditación</h3>
+            <p>Cinco preguntas para comprobar tu criterio y cerrar el expediente.</p>
+          </article>
+        </li>
+      </ol>
+      <p class="casos__accion"><a class="boton boton--primario" href="juego.html">Abrir el primer caso</a></p>
+    </div>
+  </section>
+
+  <!-- Para docentes -->
+  <section class="seccion seccion--banda" id="docentes" aria-labelledby="titulo-docentes">
+    <div class="contenedor">
+      <div class="lectura">
+        <p class="eyebrow">USO EN EL AULA</p>
+        <h2 id="titulo-docentes">Pensado para una sesión de Lengua Castellana</h2>
+        <p>El recurso se articula con los Derechos Básicos de Aprendizaje (DBA) de Lenguaje del Ministerio de Educación Nacional (MEN) para los grados 9.º, 10.º y 11.º, y entrega al final un expediente con el puntaje desglosado, el argumento escrito y tres reflexiones de cada estudiante. La guía incluye la secuencia didáctica, la clave de respuestas y las rúbricas.</p>
+      </div>
+      <ul class="datos-docente">
+        <li class="tarjeta">
+          <svg class="icono icono--l" aria-hidden="true" focusable="false"><use href="#i-balanza"/></svg>
+          <p>Puntaje automático sobre 5,00 con desglose por caso</p>
+        </li>
+        <li class="tarjeta">
+          <svg class="icono icono--l" aria-hidden="true" focusable="false"><use href="#i-documento"/></svg>
+          <p>Argumento escrito con rúbrica para valoración docente</p>
+        </li>
+        <li class="tarjeta">
+          <svg class="icono icono--l" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg>
+          <p>Sin registro, sin cuentas y sin conexión</p>
+        </li>
+      </ul>
+      <p><a class="boton boton--secundario" href="docente.html">Abrir la guía docente</a></p>
+    </div>
+  </section>
+
+  <!-- Ficha y créditos -->
+  <section class="seccion" id="ficha" aria-labelledby="titulo-ficha">
+    <div class="contenedor">
+      <div class="lectura">
+        <p class="eyebrow">FICHA TÉCNICA</p>
+        <h2 id="titulo-ficha">Ficha y créditos</h2>
+      </div>
+      <div class="expediente ficha">
+        <p class="expediente__codigo codigo">Recurso 2026</p>
+        <dl class="expediente__ficha">
+          <dt>Título</dt>
+          <dd>Bajo la Lupa: El misterio de las noticias falsas</dd>
+          <dt>Tipo</dt>
+          <dd>Recurso Educativo Abierto (REA), juego serio de navegador</dd>
+          <dt>Autoras</dt>
+          <dd>Tatiana Andrea Villamizar Delgado, Anyeli Vanessa Ramírez Núñez y Melissa Yasira Hernández Rodríguez</dd>
+          <dt>Programa</dt>
+          <dd>Licenciatura en Humanidades y Lengua Castellana, Universidad de Pamplona</dd>
+          <dt>Asignatura</dt>
+          <dd>Lengua Castellana y Didáctica Virtual · Docente: Juan Carlos Bermúdez</dd>
+          <dt>Año</dt>
+          <dd>2026</dd>
+          <dt>Área y población</dt>
+          <dd>Lengua Castellana; educación básica secundaria (9.º) y media (10.º y 11.º).</dd>
+          <dt>Requisitos</dt>
+          <dd>Navegador actualizado; no requiere conexión, instalación ni cuenta.</dd>
+          <dt>Privacidad</dt>
+          <dd>El recurso no recopila ni envía datos. El nombre o alias y las respuestas permanecen en el dispositivo y se eliminan al cerrar la pestaña o al reiniciar.</dd>
+          <dt>Licencia</dt>
+          <dd>Esta obra está bajo una licencia Creative Commons Atribución/Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). Puedes usarla, adaptarla y distribuirla sin fines comerciales, citando a las autoras y compartiendo las obras derivadas con la misma licencia. <a class="enlace" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Ver la licencia</a></dd>
+          <dt>Uso de inteligencia artificial (IA)</dt>
+          <dd>La estructura web, el código interactivo y las ilustraciones se desarrollaron con apoyo de asistentes de IA (2026), con supervisión y validación pedagógica de las autoras. Las escenas tridimensionales se modelaron y renderizaron para este recurso. La ilustración del caso 2 es una recreación: no reproduce la fotografía original.</dd>
+          <dt>Cómo citar este recurso (APA 7)</dt>
+          <dd class="referencia-cita">Villamizar Delgado, T. A., Ramírez Núñez, A. V., y Hernández Rodríguez, M. Y. (2026). <em>Bajo la Lupa: El misterio de las noticias falsas</em> [Recurso educativo abierto]. Universidad de Pamplona.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Referencias (APA 7) -->
+  <section class="seccion seccion--referencias" id="referencias" aria-labelledby="titulo-referencias">
+    <div class="contenedor">
+      <div class="lectura">
+        <p class="eyebrow">APA 7</p>
+        <h2 id="titulo-referencias">Referencias</h2>
+      </div>
+      <ul class="referencias">
+        <li class="referencia">Caulfield, M. (2019, 19 de junio). <em>SIFT (the four moves)</em>. Hapgood. <a class="enlace" href="https://hapgood.us/2019/06/19/sift-the-four-moves/" target="_blank" rel="noopener noreferrer">https://hapgood.us/2019/06/19/sift-the-four-moves/</a></li>
+        <li class="referencia">Creative Commons. (s. f.). <em>Atribución/Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</em>. <a class="enlace" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es</a></li>
+        <li class="referencia">Ireton, C., y Posetti, J. (Eds.). (2018). <em>Journalism, “fake news” &amp; disinformation: Handbook for journalism education and training</em>. UNESCO. <a class="enlace" href="https://unesdoc.unesco.org/ark:/48223/pf0000265552" target="_blank" rel="noopener noreferrer">https://unesdoc.unesco.org/ark:/48223/pf0000265552</a></li>
+        <li class="referencia">Ministerio de Educación Nacional. (2006). <em>Estándares básicos de competencias del lenguaje</em>. <a class="enlace" href="https://www.mineducacion.gov.co/1621/articles-116042_archivo_pdf1.pdf" target="_blank" rel="noopener noreferrer">https://www.mineducacion.gov.co/1621/articles-116042_archivo_pdf1.pdf</a></li>
+        <li class="referencia">Ministerio de Educación Nacional. (2016). <em>Derechos básicos de aprendizaje: Lenguaje</em> (V.2). <a class="enlace" href="https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-05/dba_lenguaje-min.pdf" target="_blank" rel="noopener noreferrer">https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-05/dba_lenguaje-min.pdf</a></li>
+        <li class="referencia">Redacción Bogotá. (2019, 21 de noviembre). Falso, esta imagen de Bogotá no pertenece a la marcha del 21 de noviembre. <em>El Espectador</em>. <a class="enlace" href="https://www.elespectador.com/bogota/falso-esta-imagen-de-bogota-no-pertenece-a-la-marcha-del-21-de-noviembre-article-892256/" target="_blank" rel="noopener noreferrer">https://www.elespectador.com/bogota/falso-esta-imagen-de-bogota-no-pertenece-a-la-marcha-del-21-de-noviembre-article-892256/</a></li>
+        <li class="referencia">Semana. (2018, 4 de febrero). Diez años del comienzo del fin de las Farc. <em>Semana</em>. <a class="enlace" href="https://www.semana.com/nacion/articulo/diez-anos-de-la-marcha-del-4-de-febrero-de-2008-contra-las-farc/555856" target="_blank" rel="noopener noreferrer">https://www.semana.com/nacion/articulo/diez-anos-de-la-marcha-del-4-de-febrero-de-2008-contra-las-farc/555856</a></li>
+        <li class="referencia">Wardle, C., y Derakhshan, H. (2017). <em>Information disorder: Toward an interdisciplinary framework for research and policy making</em> (Informe DGI(2017)09). Consejo de Europa. <a class="enlace" href="https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c" target="_blank" rel="noopener noreferrer">https://rm.coe.int/information-disorder-toward-an-interdisciplinary-framework-for-researc/168076277c</a></li>
+        <li class="referencia">Wilson, C., Grizzle, A., Tuazon, R., Akyempong, K., y Cheung, C.-K. (2011). <em>Alfabetización mediática e informacional: Currículum para profesores</em>. UNESCO. <a class="enlace" href="https://unesdoc.unesco.org/ark:/48223/pf0000216099" target="_blank" rel="noopener noreferrer">https://unesdoc.unesco.org/ark:/48223/pf0000216099</a></li>
+        <li class="referencia">Wineburg, S., y McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <em>Teachers College Record, 121</em>(11), 1–40. <a class="enlace" href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/016146811912101102</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Bajo la Lupa · Recurso Educativo Abierto · Universidad de Pamplona, 2026 · CC BY-NC-SA 4.0</p>
+    <ul class="pie__enlaces">
+      <li><a href="juego.html">Juego</a></li>
+      <li><a href="docente.html">Guía docente</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script defer src="js/ui.js"></script>
+<script defer src="js/landing.js"></script>
+</body>
+</html>

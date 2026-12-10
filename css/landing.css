@@ -1,0 +1,180 @@
+/* =========================================================================
+   Bajo la Lupa · landing.css (tarea T07)
+   Solo composición de la portada. Colores únicamente vía tokens de base.css.
+   ========================================================================= */
+
+.cabecera__acciones { gap: var(--e-2); }
+
+/* ---------- Portada (zona siempre oscura) ---------- */
+.portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  min-height: clamp(560px, 86dvh, 780px);
+  padding-block: var(--e-8);
+}
+.portada__imagen { position: absolute; inset: 0; z-index: -2; }
+.portada__imagen img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 70% 50%;
+  display: block;
+}
+/* Velo: funde el render con el fondo oscuro y deja el tercio izquierdo despejado para el titular */
+.portada__velo {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, var(--fondo) 0%, color-mix(in srgb, var(--fondo) 88%, transparent) 30%, color-mix(in srgb, var(--fondo) 35%, transparent) 55%, transparent 78%),
+    linear-gradient(0deg, var(--fondo) 0%, transparent 22%);
+}
+.portada__contenido { position: relative; }
+.portada__contenido > * { max-width: 36rem; }
+.portada__titulo {
+  margin-bottom: var(--e-2);
+  font-size: var(--t-3xl);
+  letter-spacing: -0.01em;
+}
+.portada__subtitulo {
+  margin: 0 0 var(--e-5);
+  font-family: var(--f-titular); font-weight: 600;
+  font-size: var(--t-xl); line-height: 1.2;
+  color: var(--acento);
+}
+.portada__entrada { font-size: var(--t-l); line-height: 1.55; color: var(--texto); margin-bottom: var(--e-5); }
+.portada__acciones { margin-bottom: var(--e-5); }
+.portada__datos {
+  display: flex; flex-wrap: wrap; gap: var(--e-2);
+  list-style: none; margin: 0; padding: 0;
+  max-width: 44rem;
+}
+.portada__datos li { margin: 0; background: color-mix(in srgb, var(--fondo) 70%, transparent); }
+
+/* ---------- Secciones ---------- */
+.seccion { padding-block: var(--e-9); }
+.seccion--banda {
+  background: var(--superficie);
+  border-block: 1px solid var(--borde-sutil);
+}
+.seccion--referencias { padding-top: var(--e-7); }
+.seccion h2 { margin-bottom: var(--e-4); }
+
+/* Propósito: texto + lista de competencias */
+.rejilla-dos { display: grid; gap: var(--e-6); align-items: start; }
+.competencias {
+  margin: 0; padding: 0; list-style: none;
+  counter-reset: comp;
+  display: grid; gap: var(--e-3);
+}
+.competencias li {
+  counter-increment: comp;
+  position: relative;
+  margin: 0; max-width: none;
+  padding: var(--e-4) var(--e-4) var(--e-4) calc(var(--e-4) + 3rem);
+  background: var(--superficie);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--r-2);
+}
+.competencias li::before {
+  content: counter(comp);
+  position: absolute; left: var(--e-4); top: 50%; transform: translateY(-50%);
+  font-family: var(--f-titular); font-weight: 600; font-size: var(--t-xl);
+  color: var(--acento); line-height: 1;
+}
+
+/* Método: cuatro movimientos */
+.movimientos {
+  margin: var(--e-6) 0 var(--e-5); padding: 0; list-style: none;
+  counter-reset: mov;
+  display: grid; gap: var(--e-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.movimientos li { counter-increment: mov; margin: 0; max-width: none; background: var(--fondo); }
+.movimientos li::before {
+  content: counter(mov);
+  display: block; margin-bottom: var(--e-3);
+  font-family: var(--f-titular); font-weight: 600; font-size: var(--t-2xl); line-height: 1;
+  color: var(--acento);
+}
+.movimientos strong { display: block; margin-bottom: var(--e-2); font-family: var(--f-titular); font-size: var(--t-l); line-height: 1.2; }
+.nota { background: var(--acento-suave); border-color: var(--acento); max-width: 56rem; }
+.nota p { max-width: none; }
+
+/* Casos */
+.casos {
+  margin: var(--e-6) 0 var(--e-6); padding: 0; list-style: none;
+  display: grid; gap: var(--e-5);
+  grid-template-columns: 1fr;
+}
+.caso { margin: 0; max-width: none; }
+.caso .tarjeta { height: 100%; display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-4) var(--e-5) var(--e-5); }
+.caso img {
+  width: 100%; max-width: 220px; height: auto; aspect-ratio: 1;
+  margin: 0 auto var(--e-2);
+  object-fit: contain;
+  background: radial-gradient(closest-side, var(--elevada), transparent);
+}
+.caso h3 { margin: 0; font-family: var(--f-titular); font-size: var(--t-l); line-height: 1.2; }
+.caso p { margin: 0; }
+.caso p:last-child { margin-top: auto; padding-top: var(--e-2); }
+.casos__accion { margin: 0; }
+
+/* Para docentes */
+.datos-docente {
+  margin: var(--e-6) 0; padding: 0; list-style: none;
+  display: grid; gap: var(--e-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.datos-docente li { margin: 0; max-width: none; background: var(--fondo); }
+.datos-docente .icono { color: var(--acento); margin-bottom: var(--e-3); display: block; }
+.datos-docente p { margin: 0; font-weight: 600; }
+
+/* Ficha */
+.ficha { margin-top: var(--e-7); }
+.ficha .expediente__ficha { margin: 0; row-gap: var(--e-3); }
+.ficha dt { padding-top: 4px; }
+.ficha dd { max-width: 68ch; }
+.referencia-cita { padding-left: 2rem; text-indent: -2rem; }
+
+/* ---------- Pantallas anchas ---------- */
+@media (min-width: 720px) {
+  .casos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .rejilla-dos { grid-template-columns: 1fr 1fr; gap: var(--e-8); }
+}
+@media (min-width: 1024px) {
+  .casos { grid-template-columns: repeat(6, 1fr); }
+  .caso { grid-column: span 2; }
+  .caso:nth-child(4), .caso:nth-child(5) { grid-column: span 3; }
+  .caso:nth-child(4) .tarjeta, .caso:nth-child(5) .tarjeta { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--e-5); }
+  .caso:nth-child(4) img, .caso:nth-child(5) img { width: 180px; margin: 0; flex: none; }
+  .caso:nth-child(4) h3, .caso:nth-child(5) h3 { flex: 1 1 12rem; }
+  .caso:nth-child(4) p, .caso:nth-child(5) p { flex: 1 1 100%; }
+}
+@media (min-width: 1280px) {
+  .portada__contenido > * { max-width: 38rem; }
+}
+
+/* ---------- Móvil: portada vertical, titular arriba ---------- */
+@media (max-width: 640px) {
+  .portada { align-items: flex-start; padding-block: var(--e-7) var(--e-8); min-height: 0; }
+  .portada__imagen img { object-position: 50% 100%; }
+  .portada__velo {
+    background:
+      linear-gradient(180deg, var(--fondo) 0%, color-mix(in srgb, var(--fondo) 92%, transparent) 55%, color-mix(in srgb, var(--fondo) 40%, transparent) 80%, transparent 100%),
+      linear-gradient(0deg, var(--fondo) 0%, transparent 12%);
+  }
+  .portada__entrada { font-size: var(--t-base); }
+  .seccion { padding-block: var(--e-8); }
+  .cabecera__acciones { width: 100%; }
+  .cabecera__acciones .boton--primario { margin-left: auto; }
+}
+
+@media print {
+  .portada__imagen, .portada__velo, .cabecera__acciones { display: none !important; }
+  .portada { min-height: 0; }
+}
+
+.cabecera__nav a[aria-current="true"] { color: var(--texto); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--acento); }

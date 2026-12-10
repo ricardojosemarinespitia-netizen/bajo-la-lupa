@@ -55,6 +55,16 @@ window.BLL = window.BLL || {}; window.BLL.activos = {
    "mp4": "hero-loop.mp4",
    "poster": "hero-poster.webp"
   },
+  "hero-full-loop": {
+   "webm": "hero-full-loop.webm",
+   "mp4": "hero-full-loop.mp4",
+   "poster": "hero-full-poster.webp"
+  },
+  "hero-full-vertical-loop": {
+   "webm": "hero-full-vertical-loop.webm",
+   "mp4": "hero-full-vertical-loop.mp4",
+   "poster": "hero-full-vertical-poster.webp"
+  },
   "mapa-intro": {
    "webm": "mapa-intro.webm",
    "mp4": "mapa-intro.mp4"

@@ -95,7 +95,7 @@
   try {
    ctx = new C();
    var comp = ctx.createDynamicsCompressor();
-   maestra = ctx.createGain(); maestra.gain.value = 0.8;
+   maestra = ctx.createGain(); maestra.gain.value = 1;
    musGan = ctx.createGain(); musGan.gain.value = 0.0001;
    sfxGan = ctx.createGain(); sfxGan.gain.value = 0.85;
    musGan.connect(maestra); sfxGan.connect(maestra); maestra.connect(comp); comp.connect(ctx.destination);
@@ -116,7 +116,7 @@
   if (!ctx) return;
   if (on && !sonando) {
    sonando = true; proximo = 0;
-   musGan.gain.cancelScheduledValues(ctx.currentTime); musGan.gain.setValueAtTime(0.0001, ctx.currentTime); musGan.gain.exponentialRampToValueAtTime(0.45, ctx.currentTime + 1.2);
+   musGan.gain.cancelScheduledValues(ctx.currentTime); musGan.gain.setValueAtTime(0.0001, ctx.currentTime); musGan.gain.exponentialRampToValueAtTime(0.7, ctx.currentTime + 1.2);
    reloj = global.setInterval(planificar, TIC); planificar();
   } else if (!on && sonando) {
    sonando = false; if (reloj) global.clearInterval(reloj); reloj = null;
@@ -148,12 +148,28 @@
  function armar() {
   if (armado || !doc) return;
   armado = true;
+  var EV = ['pointerdown', 'pointerup', 'keydown', 'touchstart', 'touchend', 'click'];
   var f = function () {
    if (!doc) return;
-   ['pointerdown', 'keydown', 'touchstart', 'click'].forEach(function (e) { doc.removeEventListener(e, f, true); });
+   desbloquearIOS();
    arrancar();
+   /* Solo se suelta cuando el audio de verdad está sonando (iOS no acepta todos los gestos) */
+   if (ctx && ctx.state === 'running') EV.forEach(function (e) { doc.removeEventListener(e, f, true); });
   };
-  ['pointerdown', 'keydown', 'touchstart', 'click'].forEach(function (e) { doc.addEventListener(e, f, true); });
+  EV.forEach(function (e) { doc.addEventListener(e, f, true); });
+ }
+ /* iPhone: el interruptor de silencio apaga Web Audio salvo que la sesión sea de reproducción */
+ var iosHecho = false;
+ function desbloquearIOS() {
+  if (iosHecho) return;
+  iosHecho = true;
+  try { if (global.navigator && global.navigator.audioSession) global.navigator.audioSession.type = 'playback'; } catch (e) { /* nada */ }
+  try {
+   var a = doc.createElement('audio');
+   a.setAttribute('playsinline', ''); a.loop = true; a.volume = 0.01;
+   a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+   var p = a.play(); if (p && p.catch) p.catch(function () { iosHecho = false; });
+  } catch (e) { iosHecho = false; }
  }
  function tocar(nombre) {
   if (!activo || !SFX[nombre]) return false;
@@ -181,6 +197,8 @@
  function alternar() {
   if (disponible === null) iniciar();
   if (!disponible) return false;
+  /* Si estaba "ON" pero aún no sonaba (primer toque), el botón enciende en vez de apagar */
+  if (activo && (!ctx || ctx.state !== 'running' || !sonando)) { desbloquearIOS(); arrancar(); tocar('clic'); sincronizarBoton(); return true; }
   activo = !activo;
   escribir(activo ? '1' : '0');
   if (activo) { arrancar(); tocar('clic'); } else { musica(false); }

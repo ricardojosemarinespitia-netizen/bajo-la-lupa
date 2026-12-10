@@ -132,7 +132,7 @@
  }
  /* Hero de la portada: prefiere el de pantalla completa de Blender (hero-full-loop / hero-full-vertical-loop) y cae a hero-loop */
  function hero() {
-  var A = BLL.activos, an = (A && A.animaciones) || {}, vert = global.innerWidth < 900, orden = vert ? ['hero-full-vertical-loop', 'hero-full-loop', 'hero-loop'] : ['hero-full-loop', 'hero-loop'], i, n;
+  var A = BLL.activos, an = (A && A.animaciones) || {}, vert = global.innerHeight > global.innerWidth, orden = vert ? ['hero-full-vertical-loop', 'hero-full-loop', 'hero-loop'] : ['hero-full-loop', 'hero-loop'], i, n;
   for (i = 0; i < orden.length; i++) { n = orden[i]; if (an[n]) return { nombre: n, completo: n !== 'hero-loop', datos: an[n], video: activo(n, 'portada__video'), ruta: A.ruta }; }
   return null;
  }
